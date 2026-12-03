@@ -6,10 +6,10 @@
 
 ### 1. Install the skill
 
-From the root of the project where you use your agent, run the [skills.sh](https://skills.sh/) installer with `npx`:
+Install the skill once at user level with [skills.sh](https://skills.sh/) so you can use it in multiple projects:
 
 ```sh
-npx skills add git@github.com:devmasx/docs-ingestion.git --skill docs-ingestion
+npx skills add https://github.com/devmasx/docs-ingestion --skill docs-ingestion --global
 ```
 
 ### 2. Paste this prompt into your agent
@@ -20,8 +20,9 @@ personal Markdown wiki using https://github.com/devmasx/docs-ingestion.
 
 1. Reuse an existing checkout or clone the repository into a stable local
    folder. Run npm ci --prefix mcp from the checkout.
-2. Register a local stdio MCP server named docs-ingestion. Use node with
-   the absolute path to mcp/server.js and preserve my other settings.
+2. Register a local stdio MCP server named docs-ingestion in this client's
+   user-level configuration. Use node with the absolute path to
+   mcp/server.js and preserve my other settings.
 3. Reuse my configured wiki if I have one. Otherwise, create a Memory
    folder in my home directory, or inside my Obsidian vault if I've given
    you its path. Copy the wiki/ template into a new or empty destination.
@@ -64,12 +65,55 @@ Obsidian and your agent work with the same local files. When you edit a note in 
 
 ## Search the wiki
 
-The MCP server supports text search and lets the agent open the original note. Planned additions include a local web portal for browsing the wiki and a rebuildable SQLite FTS5 index so the portal and the agent can search the same Markdown files.
+The MCP server uses a local SQLite FTS5 index to search note paths and Markdown text. It refreshes the index before searching, so edits made in Obsidian or another editor show up in the results. The agent can open the original note from any result. Search requires Node.js 22.13 or later with FTS5.
+
+Your Markdown files remain the source of truth. SQLite can be rebuilt with `wiki_reindex`. The current storage adapter reads and writes local Markdown. You can point it at a folder managed by a desktop sync client if that client exposes the files on disk. Provider skills can synchronize the local wiki through the cloud MCP servers you connect.
+
+## Sync across computers
+
+Install the router and the provider skills you want, then connect the provider's MCP in your agent:
+
+```sh
+npx skills add https://github.com/devmasx/docs-ingestion --global \
+  --skill wiki-sync wiki-sync-google-drive wiki-sync-notion wiki-sync-github
+```
+
+Add `sync.yml` to each wiki root. For example, put this inside the client's `.wiki/`:
+
+```yaml
+provider: github
+target:
+  repository: your-org/private-docs
+  branch: main
+  path: client-a
+```
+
+For Drive, use `provider: google-drive` and `target.folder_id`. For Notion, use `provider: notion` and `target.parent_page_id`. Each wiki can point to a different target. On a new computer, bring the project marker and `sync.yml`, connect the same provider MCP, then open the wiki. The skill pulls on first use in the conversation. Use `/docs-ingestion pull` to refresh it or `/docs-ingestion push` to upload your changes. Set `pull_on_open: false` for manual pulls only.
+
+To use your own sync skill, set `provider`, `skill`, and the target fields it expects. The [sync contract](.agents/skills/wiki-sync/references/sync-contract.md) explains how to preserve Markdown and handle conflicts.
 
 ## Choose your wiki folder
 
 Once the MCP server is connected, tell your agent, **“Use `/path/to/my-wiki` as my wiki folder.”** The agent calls `wiki_configure` with `action: "set"` and the absolute path to an existing local folder. If the folder is empty, copy the [`wiki/` template](wiki/) into it.
 
 The next wiki operation uses the selected folder, and the selection persists across MCP server restarts. Use `action: "get"` to check the active folder or `action: "reset"` to return to the clone's `wiki/` folder.
+
+### Switch between personal and client wikis
+
+Install the MCP server once. For each client or project, copy the [wiki template](wiki/) into a `.wiki/` folder. Open your agent in that project or one of its subfolders. The agent passes its working directory to the MCP, which finds the nearest project wiki. Outside a configured project, it uses your default wiki.
+
+Already keep documentation in `docs/`? Put a `.wiki.json` file at the project root with `{"root":"docs"}` and add `index.md` and `labels.md` there if needed. The relative path continues to work if you move the entire project folder.
+
+Use these commands in clients that expose the installed skill as a slash command. You can also ask in plain language.
+
+| Command | What it does |
+| --- | --- |
+| `/docs-ingestion where` | Shows the wiki and absolute path this conversation is using. |
+| `/docs-ingestion save work /absolute/path/to/wiki` | Saves a folder as a named profile for quick access. |
+| `/docs-ingestion use work` | Selects that profile for the current conversation. |
+| `/docs-ingestion auto` | Returns to working-directory detection. |
+| `/docs-ingestion list` | Lists saved profiles. |
+
+Project discovery and conversation-level profile overrides both work with the same MCP installation. [Architecture diagrams](docs/architecture/README.md) · [MCP configuration reference](mcp/README.md#contextos-de-wiki).
 
 If your client already had the MCP server running when you updated the repository, restart the server to load the updated tools.

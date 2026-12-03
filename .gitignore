@@ -5,3 +5,8 @@ node_modules/
 /mcp/.wiki-config.json.*.tmp
 .ingest-*.lock
 .ingest-*.tmp
+
+/mcp/.wiki-profiles/
+/mcp/.wiki-index/
+.wiki-sync-state.json
+.wiki-sync-state.*.tmp
