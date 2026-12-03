@@ -2,32 +2,35 @@
 
 **Your first persistent memory for AI agents.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
 
-## Set up with one prompt
+## Set up docs-ingestion
 
-Paste this into your coding agent:
+### 1. Install the skill
+
+From the root of the project where you use your agent, run the [skills.sh](https://skills.sh/) installer with `npx`:
+
+```sh
+npx skills add git@github.com:devmasx/docs-ingestion.git --skill docs-ingestion
+```
+
+### 2. Paste this prompt into your agent
 
 ```text
-Set up docs-ingestion as my personal Markdown wiki and persistent memory.
-Use https://github.com/devmasx/docs-ingestion and carry out the setup for me.
+I've installed the docs-ingestion skill. Set up the MCP server and my
+personal Markdown wiki using https://github.com/devmasx/docs-ingestion.
 
 1. Reuse an existing checkout or clone the repository into a stable local
-   folder. Install the docs-ingestion skill for the agent I'm using.
-2. Run npm ci --prefix mcp from the checkout. Register a local stdio MCP
-   server named docs-ingestion in this client's configuration. Use node
-   with the absolute path to mcp/server.js and preserve my other settings.
-3. Reuse the wiki I've already configured, if any. Otherwise, create a
-   Memory folder in my home directory. If I've provided an Obsidian vault
-   path, use a Memory folder inside that vault instead. Copy the wiki/
-   template into a new or empty destination without overwriting my notes.
-4. Call wiki_configure with action set, backend filesystem, and the wiki's
-   absolute path. Verify the active path and read index.md and labels.md
-   through the MCP server.
-5. Tell me where my wiki is and how to open it in Obsidian. If this client
-   needs a restart before the MCP tools become available, finish the local
-   setup first, then tell me what to ask in the new session to finish
-   configuration and verify the wiki.
-
-If the repository isn't accessible, tell me which GitHub access is needed.
+   folder. Run npm ci --prefix mcp from the checkout.
+2. Register a local stdio MCP server named docs-ingestion. Use node with
+   the absolute path to mcp/server.js and preserve my other settings.
+3. Reuse my configured wiki if I have one. Otherwise, create a Memory
+   folder in my home directory, or inside my Obsidian vault if I've given
+   you its path. Copy the wiki/ template into a new or empty destination.
+   Preserve any existing notes.
+4. Use wiki_configure to set the wiki folder, then verify the active path
+   and read index.md and labels.md through MCP.
+5. Tell me where my wiki is and how to open it in Obsidian. If my client
+   needs a restart to load the MCP server, finish the local setup first
+   and give me the exact prompt to finish verification in a new session.
 ```
 
 ## Save your first memory
@@ -70,13 +73,3 @@ Once the MCP server is connected, tell your agent, **“Use `/path/to/my-wiki` a
 The next wiki operation uses the selected folder, and the selection persists across MCP server restarts. Use `action: "get"` to check the active folder or `action: "reset"` to return to the clone's `wiki/` folder.
 
 If your client already had the MCP server running when you updated the repository, restart the server to load the updated tools.
-
-## Install the skill in another project
-
-From the target project's root, run the [skills.sh](https://skills.sh/) CLI:
-
-```sh
-npx skills add git@github.com:devmasx/docs-ingestion.git --skill docs-ingestion
-```
-
-This installs the skill and its example. Connect the [local MCP server](mcp/README.md) in your client to run the ingestion workflow. To save notes in the other project, copy the `wiki/` template there or use an existing wiki with `index.md` and `labels.md`, then select it with `wiki_configure`.
