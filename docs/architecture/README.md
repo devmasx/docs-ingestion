@@ -14,8 +14,8 @@
 
 ## GitHub release ingestion
 
-The source skill retrieves release notes and hands them to the shared ingestion workflow for classification and storage.
+The source skill compares release fingerprints and planned note paths before handing work to the shared ingestion workflow.
 
-![GitHub release notes flow through the source skill, docs-ingestion, and the wiki MCP](github-release-ingestion.svg)
+![GitHub release imports use Markdown source manifests to skip repeats, flag changes, and resume partial writes](github-release-ingestion.svg)
 
 [Archify source](github-release-ingestion.json)
