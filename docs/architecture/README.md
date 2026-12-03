@@ -19,3 +19,11 @@ The source skill compares release fingerprints and planned note paths before han
 ![GitHub release imports use Markdown source manifests to skip repeats, flag changes, and resume partial writes](github-release-ingestion.svg)
 
 [Archify source](github-release-ingestion.json)
+
+## Ingestion preview
+
+Preview uses the shared ingestion plan with local wiki reads and reports the changes before any write.
+
+![Preview reports the shared ingestion plan while write mode can sync and apply it.](ingestion-preview.svg)
+
+[Archify source](ingestion-preview.json)

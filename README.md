@@ -56,6 +56,12 @@ Open the wiki in any Markdown editor. The MCP server runs locally over stdio. Th
 
 ![Folder and document tree for the wiki](docs/wiki-tree.svg)
 
+## Preview an ingestion
+
+Run `/docs-ingestion --dry-run <source>` or ask “Preview what ingesting this ticket would change in my wiki.” Attach the source or refer to material already in the conversation.
+
+The preview shows the resolved wiki path and the notes it would create, update, skip, or flag for review, along with any proposed edits to `index.md`. It uses the same classification and reconciliation steps as ingestion against the local wiki. It leaves wiki files untouched and skips automatic sync, even when `pull_on_open` is enabled. Ask to ingest when you’re ready to apply the plan.
+
 ## Ingest from an external source
 
 Source skills retrieve documents and pass them with their provenance to `docs-ingestion`. The shared skill classifies and reconciles the material, then saves Markdown notes through the docs-ingestion MCP.
