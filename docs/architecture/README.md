@@ -27,3 +27,11 @@ Preview uses the shared ingestion plan with local wiki reads and reports the cha
 ![Preview reports the shared ingestion plan while write mode can sync and apply it.](ingestion-preview.svg)
 
 [Archify source](ingestion-preview.json)
+
+## Jira Cloud export and ingestion
+
+The source skill produces a local JSON export or hands issue snapshots to the shared wiki planner.
+
+![Jira issues become normalized snapshots for JSON export, wiki preview, or Markdown writes.](jira-ingestion.svg)
+
+[Archify source](jira-ingestion.json)

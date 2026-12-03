@@ -74,6 +74,16 @@ npx skills add git@github.com:devmasx/docs-ingestion.git --skill ingest-github-r
 
 With a GitHub connection or authenticated GitHub CLI, ask “Ingest all releases from `owner/repo` using docs-ingestion.” This includes published prereleases by default. You can also ask for specific versions.
 
+For Jira Cloud, install [ingest-jira](.agents/skills/ingest-jira/SKILL.md) with the shared skill:
+
+```sh
+npx skills add https://github.com/devmasx/docs-ingestion --skill ingest-jira
+```
+
+Ask “Preview ingesting Jira issue https://example.atlassian.net/browse/TEAM-123” or pass a JQL selection. The same skill can export issue snapshots to local JSON. It uses an authorized Jira connector or Jira Cloud REST credentials configured in the environment.
+
+To create your own workflow for meetings, email, or another source, use [create-ingestion-skills](.agents/skills/create-ingestion-skills/SKILL.md). For example, ask it to read weekly meeting transcripts, filter to the last seven days, and extract approved decisions with timestamps before ingestion.
+
 ## Use the wiki with Obsidian
 
 - **Starting fresh?** Use [Open folder as vault](https://obsidian.md/help/vault) to open the wiki folder in Obsidian, then open `index.md`.
