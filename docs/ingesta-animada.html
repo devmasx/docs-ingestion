@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De una reunión a cinco notas</title>
+<title>From one meeting to five notes</title>
 <style>
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--paper:#241932;--panel:#30223f;--border:#594264;--ink:#fff5ee;--soft:#dec8e5;--coral:#ffb19b;--mint:#c8edb8}
 *{box-sizing:border-box}body{margin:0;color:var(--ink)}main{background:var(--paper);border-radius:20px;padding:clamp(16px,4vw,36px);max-width:980px;margin:auto}
@@ -20,14 +20,14 @@ ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55
 </head>
 <body>
 <main>
-<h1>De una reunión a cinco notas</h1>
-<p>Una exportación falló. Mira cómo la skill separa lo ocurrido, la solución aplicada y la mejora propuesta.</p>
-<code class="command"><span aria-hidden="true">❯ </span>/docs-ingestion reunion-exportaciones.md</code>
+<h1>From one meeting to five notes</h1>
+<p>An export failed. See how the skill records what happened, how the team recovered, and what they proposed changing.</p>
+<code class="command"><span aria-hidden="true">❯ </span>/docs-ingestion export-meeting.md</code>
 <div class="stage">
   <section class="source" aria-labelledby="input">
-    <h2 id="input">📝 Transcripción</h2>
-    <blockquote>«La exportación falló el martes. Repetimos el trabajo y comprobamos el total de filas. El reintento nos costó tiempo. ¿Y si añadimos un botón?»</blockquote>
-    <div class="packet" id="packet">▶ Pulsa Reproducir para iniciar la ingesta.</div>
+    <h2 id="input">📝 Transcript</h2>
+    <blockquote>“The export failed on Tuesday. We ran it again and checked the row count. The retry took time. What if we added a retry button?”</blockquote>
+    <div class="packet" id="packet">▶ Select Play to start the demo.</div>
   </section>
   <section class="destinations" aria-labelledby="tree">
     <h2 id="tree">📁 wiki/</h2>
@@ -35,31 +35,31 @@ ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55
   </section>
 </div>
 <div class="controls">
-  <button type="button" id="play">▶ Reproducir</button>
-  <button type="button" id="prev" aria-label="Paso anterior">← Anterior</button>
-  <button type="button" id="next">Siguiente →</button>
-  <button type="button" id="reset">↺ Reiniciar</button>
+  <button type="button" id="play">▶ Play</button>
+  <button type="button" id="prev" aria-label="Previous step">← Previous</button>
+  <button type="button" id="next">Next →</button>
+  <button type="button" id="reset">↺ Reset</button>
   <span class="progress" id="progress"></span>
 </div>
 <p class="caption" id="caption" aria-live="polite"></p>
 </main>
 <script>
 const folders = [
-  {id:'incident', icon:'🚨', path:'History/incidents/', note:'exportacion-interrumpida.md'},
-  {id:'runbook', icon:'🛠️', path:'Processes/Runbooks/exportaciones/', note:'repetir-exportacion.md'},
-  {id:'opportunity', icon:'💡', path:'Opportunities/', note:'reintento-de-exportaciones.md'},
-  {id:'decision', icon:'🧭', path:'Decisions/', note:'boton-de-reintento.md'},
-  {id:'meeting', icon:'🗒️', path:'History/Meetings/', note:'reunion-exportaciones.md'},
+  {id:'incident', icon:'🚨', path:'History/incidents/', note:'failed-export.md'},
+  {id:'runbook', icon:'🛠️', path:'Processes/Runbooks/exports/', note:'retry-export.md'},
+  {id:'opportunity', icon:'💡', path:'Opportunities/', note:'manual-export-retries.md'},
+  {id:'decision', icon:'🧭', path:'Decisions/', note:'retry-button.md'},
+  {id:'meeting', icon:'🗒️', path:'History/Meetings/', note:'export-meeting.md'},
   {id:'knowledge', icon:'📚', path:'Knowledge/Architecture/', note:''}
 ];
 const steps = [
-  {piece:'🔎 Leer, buscar y clasificar', caption:'La skill consulta index.md y labels.md, busca notas sobre exportaciones y separa las afirmaciones de la transcripción.'},
-  {id:'incident', piece:'⚡ La exportación falló el martes', caption:'El incidente recoge la cronología de la caída y la recuperación.'},
-  {id:'runbook', piece:'🔁 Repetir y verificar el total de filas', caption:'El procedimiento verificado se guarda como runbook para la próxima incidencia.'},
-  {id:'opportunity', piece:'⏱️ El reintento manual cuesta tiempo', caption:'La oportunidad conserva la fricción y la evidencia disponible.'},
-  {id:'decision', piece:'💬 Se propone un botón de reintento', caption:'Si el equipo evalúa la solución transversal, queda una propuesta con status: proposed que enlaza la oportunidad.'},
-  {id:'meeting', piece:'🔗 El acta enlaza las piezas', caption:'Si se conserva el acta, esta enlaza el incidente, el runbook, la oportunidad y la propuesta.'},
-  {id:'knowledge', piece:'📚 El sistema funciona igual que antes', caption:'La descripción del sistema se actualizará cuando haya evidencia de un cambio aplicado.'}
+  {piece:'🔎 Read, search, and classify', caption:'The skill reads index.md and labels.md, searches for existing notes about exports, and identifies the distinct statements in the transcript.'},
+  {id:'incident', piece:'⚡ The export failed on Tuesday', caption:'The incident note records when the export failed and how the team recovered.'},
+  {id:'runbook', piece:'🔁 Retry and check the row count', caption:'The verified procedure goes into a runbook for the next incident.'},
+  {id:'opportunity', piece:'⏱️ Manual retries take time', caption:'The opportunity note records the extra work and the available evidence.'},
+  {id:'decision', piece:'💬 A retry button is proposed', caption:'If the team evaluates the change across teams, the decision note links to the opportunity and uses status: proposed.'},
+  {id:'meeting', piece:'🔗 The meeting note links the records', caption:'If retained, the meeting note links to the incident, the runbook, the opportunity, and the proposal.'},
+  {id:'knowledge', piece:'📚 The current architecture still applies', caption:'Update the architecture note once there is evidence that the change was implemented.'}
 ];
 const byId = id => document.getElementById(id);
 for (const folder of folders) {
@@ -101,8 +101,8 @@ function animateTo(target) {
 function render(playMotion=false) {
   flight?.remove();
   const step = steps[current];
-  byId('packet').textContent = step?.piece ?? '▶ Pulsa Reproducir para iniciar la ingesta.';
-  byId('caption').textContent = step?.caption ?? 'Ejemplo ficticio. Los archivos aparecen a medida que avanza la ingesta.';
+  byId('packet').textContent = step?.piece ?? '▶ Select Play to start the demo.';
+  byId('caption').textContent = step?.caption ?? 'This is a fictional example. Files appear as you move through the steps.';
   byId('progress').textContent = `${current + 1} / ${steps.length}`;
   for (const folder of folders) {
     const row = byId(folder.id);
@@ -110,13 +110,13 @@ function render(playMotion=false) {
     row.classList.toggle('active',step?.id === folder.id);
     row.classList.toggle('saved',reached && Boolean(folder.note));
     row.querySelector('.note').textContent = reached
-      ? (folder.note ? '📄 ' + folder.note : 'Se conserva la descripción vigente')
+      ? (folder.note ? '📄 ' + folder.note : 'Current architecture note retained')
       : '';
   }
   if (playMotion && step?.id && step.id !== 'knowledge') animateTo(byId(step.id));
   byId('prev').disabled = current < 0;
   byId('next').disabled = current >= steps.length - 1;
-  byId('play').textContent = playing ? '⏸ Pausa' : current === steps.length - 1 ? '▶ Volver a reproducir' : '▶ Reproducir';
+  byId('play').textContent = playing ? '⏸ Pause' : current === steps.length - 1 ? '▶ Replay' : '▶ Play';
 }
 function pause() {
   clearTimeout(timer);

@@ -14,7 +14,7 @@ The Markdown files are the source of truth. Use the wiki for decisions, learning
 
 ![Animated demo showing how the ingestion skill organizes notes into folders](docs/ingesta-animada.gif)
 
-[Download the interactive demo](docs/ingesta-animada.html) and open it in your browser to follow each step.
+From your local checkout, open [the interactive demo](docs/ingesta-animada.html) in a browser to follow each step.
 
 - Browse the [wiki](wiki/index.md) and its [classification rules](wiki/labels.md).
 - Use the [ingestion skill](.agents/skills/docs-ingestion/SKILL.md) to turn meetings, tickets, and documents into notes with sources. In Claude Code, open this repository and invoke `/docs-ingestion` with the source material. Codex discovers the skill in `.agents/skills/` when working in the clone.
