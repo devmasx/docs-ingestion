@@ -114,6 +114,6 @@ Use these commands in clients that expose the installed skill as a slash command
 | `/docs-ingestion auto` | Returns to working-directory detection. |
 | `/docs-ingestion list` | Lists saved profiles. |
 
-Project discovery and conversation-level profile overrides both work with the same MCP installation. [MCP configuration reference](mcp/README.md#contextos-de-wiki).
+Project discovery and conversation-level profile overrides both work with the same MCP installation. [Architecture diagrams](docs/architecture/README.md) · [MCP configuration reference](mcp/README.md#contextos-de-wiki).
 
 If your client already had the MCP server running when you updated the repository, restart the server to load the updated tools.
