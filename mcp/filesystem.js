@@ -113,6 +113,22 @@ async function writeNote(root, { path, markdown, expectedRevision }) {
 export function openFilesystem(root) {
   return {
     list: () => listNotes(root),
+    async listIndexEntries() {
+      const paths = await listNotes(root);
+      const entries = [];
+      for (const path of paths) {
+        const file = await notePath(root, path);
+        if (!file) continue;
+        const entry = await lstat(file, { bigint: true }).catch((error) => {
+          if (error.code !== 'ENOENT') throw error;
+          return null;
+        });
+        if (!entry?.isFile()) continue;
+        const stamp = [entry.dev, entry.ino, entry.size, entry.mtimeNs, entry.ctimeNs].join(':');
+        entries.push({ path, stamp });
+      }
+      return entries;
+    },
     async read(path) {
       const note = await readNote(await notePath(root, path));
       return note && { path, markdown: note.bytes.toString('utf8'), revision: revision(note.bytes) };
