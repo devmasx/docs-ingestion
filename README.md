@@ -56,6 +56,18 @@ Open the wiki in any Markdown editor. The MCP server runs locally over stdio. Th
 
 ![Folder and document tree for the wiki](docs/wiki-tree.svg)
 
+## Ingest from an external source
+
+Source skills retrieve documents and pass them with their provenance to `docs-ingestion`. The shared skill classifies and reconciles the material, then saves Markdown notes through the docs-ingestion MCP.
+
+To import GitHub release notes, install the [GitHub releases skill](.agents/skills/ingest-github-releases/SKILL.md) alongside `docs-ingestion`:
+
+```sh
+npx skills add git@github.com:devmasx/docs-ingestion.git --skill ingest-github-releases
+```
+
+With a GitHub connection or authenticated GitHub CLI, ask “Ingest all releases from `owner/repo` using docs-ingestion.” This includes published prereleases by default. You can also ask for specific versions.
+
 ## Use the wiki with Obsidian
 
 - **Starting fresh?** Use [Open folder as vault](https://obsidian.md/help/vault) to open the wiki folder in Obsidian, then open `index.md`.

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Ingesta de releases de GitHub",
+    "locale": "es",
+    "output": "github-release-ingestion.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:devmasx/docs-ingestion.git",
+      "revision": "e2819d5013caba043498b520525e34f8b5733da2",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "github",
+      "type": "cloud",
+      "label": "GitHub",
+      "sublabel": "Releases del repositorio",
+      "sources": [
+        {
+          "path": ".agents/skills/ingest-github-releases/SKILL.md",
+          "line": 12,
+          "end_line": 20
+        }
+      ]
+    },
+    {
+      "id": "source",
+      "type": "backend",
+      "label": "ingest-github-releases",
+      "sublabel": "Descarga y selección",
+      "sources": [
+        {
+          "path": ".agents/skills/ingest-github-releases/SKILL.md",
+          "line": 12,
+          "end_line": 26
+        }
+      ]
+    },
+    {
+      "id": "ingestion",
+      "type": "backend",
+      "label": "docs-ingestion",
+      "sublabel": "Clasificación y conciliación",
+      "sources": [
+        {
+          "path": ".agents/skills/docs-ingestion/SKILL.md",
+          "line": 25,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "mcp",
+      "type": "backend",
+      "label": "MCP docs-ingestion",
+      "sublabel": "Valida la wiki de destino",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 232,
+          "end_line": 245
+        }
+      ]
+    },
+    {
+      "id": "wiki",
+      "type": "database",
+      "label": "Wiki local",
+      "sublabel": "Notas Markdown",
+      "sources": [
+        {
+          "path": "mcp/filesystem.js",
+          "line": 77,
+          "end_line": 105
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "download",
+      "from": "source",
+      "to": "github",
+      "label": "Solicita páginas"
+    },
+    {
+      "id": "handoff",
+      "from": "source",
+      "to": "ingestion",
+      "label": "Notas y enlaces"
+    },
+    {
+      "id": "save",
+      "from": "ingestion",
+      "to": "mcp",
+      "label": "wiki_ingest"
+    },
+    {
+      "id": "write",
+      "from": "mcp",
+      "to": "wiki",
+      "label": "Guarda con revisión"
+    }
+  ]
+}
