@@ -19,3 +19,11 @@ The source skill retrieves release notes and hands them to the shared ingestion 
 ![GitHub release notes flow through the source skill, docs-ingestion, and the wiki MCP](github-release-ingestion.svg)
 
 [Archify source](github-release-ingestion.json)
+
+## Ingestion preview
+
+Preview uses the shared ingestion plan with local wiki reads and reports the changes before any write.
+
+![Preview reports the shared ingestion plan while write mode can sync and apply it.](ingestion-preview.svg)
+
+[Archify source](ingestion-preview.json)
