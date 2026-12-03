@@ -8,7 +8,7 @@
     "quality_profile": "showcase",
     "repository": {
       "url": "git@github.com:devmasx/docs-ingestion.git",
-      "revision": "fbf76925e9667d1e0f51719388429babc1747dfb",
+      "revision": "e2819d5013caba043498b520525e34f8b5733da2",
       "link_mode": "local-only"
     }
   },
@@ -50,8 +50,8 @@
       "sources": [
         {
           "path": ".agents/skills/docs-ingestion/SKILL.md",
-          "line": 8,
-          "end_line": 13
+          "line": 25,
+          "end_line": 30
         }
       ]
     },
@@ -63,8 +63,8 @@
       "sources": [
         {
           "path": "mcp/server.js",
-          "line": 108,
-          "end_line": 120
+          "line": 232,
+          "end_line": 245
         }
       ]
     },
