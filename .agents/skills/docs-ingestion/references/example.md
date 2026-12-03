@@ -1,12 +1,12 @@
-# Ejemplo de ingesta
+# Ingestion example
 
-Una transcripción ficticia dice que el martes falló una exportación, que se recuperó repitiendo el trabajo y verificando el total de filas, y que el equipo estudiará un botón de reintento.
+A fictional transcript says an export failed on Tuesday. The team recovered by rerunning the job and verifying the row count, and will consider adding a retry button.
 
-| Afirmación | Destino |
+| Claim | Destination |
 | --- | --- |
-| El martes falló la exportación y después se recuperó | `History/incidents/exportacion-interrumpida.md`, con fecha, impacto conocido y cronología |
-| Se repite el trabajo y se compara el total de filas para verificar la recuperación | `Processes/Runbooks/exportaciones/repetir-exportacion.md`, si el procedimiento está verificado |
-| El reintento manual cuesta tiempo y requiere intervención | `Opportunities/reintento-de-exportaciones.md`, con el impacto que respalde la fuente |
-| Se propuso un botón de reintento | `Decisions/boton-de-reintento.md`, con `status: proposed` y enlazada a la oportunidad |
+| The export failed on Tuesday and later recovered | `History/incidents/interrupted-export.md` with the date, known impact, and timeline |
+| Rerun the job and compare row counts to verify recovery | `Processes/Runbooks/exports/rerun-export.md` if the procedure is verified |
+| Manual retries take time and require intervention | `Opportunities/export-retries.md` with the impact supported by the source |
+| Someone proposed a retry button | `Decisions/retry-button.md` with `status: proposed` and a link to the opportunity |
 
-Si la reunión necesita quedar registrada, su acta en `History/Meetings/` enlaza estas notas. La nota de arquitectura del servicio conserva la descripción vigente hasta que se apruebe y aplique un cambio.
+If the meeting needs a record, link to these notes from its minutes in `History/Meetings/`. Keep the service architecture note current by updating it after a change is approved and implemented.

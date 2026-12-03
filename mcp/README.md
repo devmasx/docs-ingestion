@@ -36,6 +36,7 @@ La selección persiste en `mcp/.wiki-config.json`, un archivo local ignorado por
 | `wiki_configure` | Consulta y cambia el destino activo, gestiona perfiles o restablece la wiki del clon |
 | `wiki_list` | Lista las rutas de las notas, con un prefijo opcional |
 | `wiki_read` | Devuelve el Markdown y la revisión de una ruta exacta |
+| `wiki_doctor` | Checks wiki selection, required Markdown files, and SQLite FTS5 in memory without writes or sync |
 | `wiki_search` | Actualiza el índice SQLite FTS5 y busca en las rutas y el texto de las notas |
 | `wiki_sync_config` | Lee el `sync.yml` de la wiki seleccionada para que la skill ejecute la sincronización |
 | `wiki_reindex` | Relee todos los Markdown de la wiki seleccionada para reconstruir su índice |

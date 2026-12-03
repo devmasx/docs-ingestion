@@ -1,32 +1,41 @@
 ---
 name: docs-ingestion
-description: Incorpora reuniones, tickets, documentos o texto a una wiki Markdown, separa hechos, sucesos, procedimientos y decisiones, resuelve duplicados y elige la nota y carpeta canónicas.
+description: Ingest meetings, tickets, documents, or text into a Markdown wiki. Classify facts, events, procedures, and decisions, resolve duplicates, and choose the canonical note and folder.
 ---
 
-# Ingesta de documentación
+# Documentation ingestion
 
-## Elegir una wiki
+## Choose a wiki
 
-En clientes con comandos de barra, usa `/docs-ingestion` con los subcomandos siguientes. Acepta las mismas instrucciones en lenguaje natural. Ejecuta el subcomando y devuelve la ruta resuelta, sin iniciar una ingesta.
+In clients with slash commands, use `/docs-ingestion` with the subcommands below. Accept the same requests in plain language. Run the requested subcommand and report the resolved path when applicable, without starting ingestion.
 
-- `use <perfil>`: llama a `wiki_configure` con `action: get` y `profile`. Usa ese perfil para las operaciones de esta conversación hasta que el usuario elija otro o cambie de carpeta de trabajo.
-- `auto`: vuelve a detectar la wiki desde la carpeta de trabajo. Descarta el perfil elegido en la conversación.
-- `where`: consulta y muestra el perfil, si lo hay, y la ruta resuelta para el contexto actual.
-- `pull` o `push`: usa la skill `wiki-sync` para sincronizar la wiki de este contexto.
-- `list`: muestra los perfiles guardados mediante `wiki_configure` con `action: list`.
-- `save <perfil> <ruta absoluta>`: guarda el perfil mediante `wiki_configure` con `action: save`. La carpeta debe existir.
+- `use <profile>` calls `wiki_configure` with `action: get` and `profile`. Use that profile for operations in this conversation until the user chooses another profile or changes working directories.
+- `auto` redetects the wiki from the working directory and clears the conversation's profile selection.
+- `where` shows the profile, if any, and the resolved path for the current context.
+- `doctor` checks the current setup as described below.
+- `pull` or `push` uses the `wiki-sync` skill to synchronize the wiki for this context.
+- `list` shows saved profiles using `wiki_configure` with `action: list`.
+- `save <profile> <absolute path>` saves the profile using `wiki_configure` with `action: save`. The folder must exist.
 
-Para detectar la wiki automáticamente, pasa `cwd` con la ruta absoluta de la carpeta de trabajo del usuario, incluso si es un subdirectorio. Usa la carpeta de trabajo que comunica el cliente o aquella a la que el usuario pidió moverse. Si no está disponible, determina la ruta con `pwd` cuando el cliente permita ejecutar comandos en el workspace. Si hay un perfil explícito, pasa `profile`. Usa el mismo selector en `wiki_configure`, `wiki_list`, `wiki_read`, `wiki_search` y `wiki_ingest`. Resuelve de nuevo el contexto al comenzar cada tarea. Si la configuración devuelve `source: default`, indica que se usará la wiki predeterminada antes de guardar. Usa `action: set` solo cuando el usuario pida cambiar esa configuración predeterminada.
+For automatic discovery, pass the absolute working directory as `cwd`, even when it is a subdirectory. Use the directory reported by the client or one the user asked to switch to. If unavailable, use `pwd` when the client can run commands in the workspace. Pass `profile` for an explicit profile. Use the same selector in `wiki_configure`, `wiki_list`, `wiki_read`, `wiki_search`, `wiki_ingest`, and `wiki_doctor`. Resolve the context again at the start of each task. If the configuration returns `source: default`, tell the user the default wiki will be used before saving. Use `action: set` only when the user asks to change the default.
 
-En el primer uso de cada wiki durante una conversación, antes de leer o guardar documentación, consulta `wiki_sync_config` con el mismo selector. Si hay sincronización configurada, usa la skill `wiki-sync` para intentar el pull según `pull_on_open`. Si falta la skill o la conexión, indica qué falta y sigue con las notas locales disponibles. Los subcomandos de inspección como `where` y `list` solo muestran información.
+On the first use of each wiki in a conversation, before reading or saving documentation, call `wiki_sync_config` with the same selector. If sync is configured, use the `wiki-sync` skill to attempt a pull according to `pull_on_open`. If the skill or connection is unavailable, explain what is missing and continue with the local notes. Inspection commands such as `where`, `list`, and `doctor` skip this first-use sync step.
 
-## Guardar documentación
+## Diagnose setup
 
-1. Lee la fuente completa y resuelve la wiki con `wiki_configure` y `action: get` según el contexto anterior. Conserva el `root` devuelto para todas las escrituras. Lee `index.md` y `labels.md` con `wiki_read`. Si faltan las reglas de clasificación, indica cómo inicializar la carpeta con la plantilla de `wiki/`. Si el MCP no está conectado, explica cómo conectarlo antes de guardar.
-2. Extrae afirmaciones por separado. Registra la fuente, fecha del contenido y si cada afirmación describe lo sucedido, algo vigente, un procedimiento, una decisión aprobada o una propuesta. Conserva como pendiente lo que no se pueda verificar.
-3. Identifica qué nota es dueña de cada afirmación. Busca por tema con `wiki_search` o `wiki_list` y lee las candidatas con `wiki_read` antes de crear una nota. Lo confirmado se enlaza. Lo nuevo se añade a la nota canónica o crea una nota si cubre un tema nuevo. Si dos fuentes discrepan sobre lo vigente, presenta ambas y conserva el dato existente hasta que se aclare.
-4. Si la fuente mezcla memorias, reparte su contenido. Una reunión conserva lo dicho en `History/Meetings/`. Un incidente conserva su cronología en `History/incidents/` y enlaza su procedimiento en `Processes/Runbooks/`. Guarda la necesidad y su evidencia en `Opportunities/`. Si el equipo quiere evaluar una solución transversal, crea una nota `type: decision` con `status: proposed` en `Decisions/` y enlázala a la oportunidad. Si afecta a un solo servicio, enlaza a su ADR cuando exista. Actualiza una nota de arquitectura solo si la fuente respalda que describe el estado actual. Un archivo histórico queda en `History/Records/` hasta que alguien confirme qué sigue vigente.
-5. Prepara una nota por tema con `type`, `tags` y `summary` en el frontmatter, fuente trazable y enlaces Markdown relativos. Lee las notas vecinas para seguir su formato. Llama a `wiki_ingest` por cada nota con el `root` inicial, la ruta relativa en `path`, el Markdown completo y `expectedRevision`. Usa `null` para una nota nueva o la revisión que devolvió `wiki_read` para una nota existente. Si cambió el contenido, vuelve a leer y concilia antes de reintentar. Si cambió el destino, confírmalo antes de escribir.
-6. Si el índice necesita enlaces nuevos, actualízalo mediante `wiki_ingest` con su revisión. Comprueba los enlaces y resume las escrituras confirmadas por el MCP, los conflictos y lo que quede pendiente.
+For `/docs-ingestion doctor` or a request such as “Check my docs-ingestion setup,” call `wiki_doctor` with the current selector. Report the MCP connection, absolute wiki path, selection source (`profile`, `project`, or `default`), and profile name or project directory when supplied. Report the status of `index.md`, `labels.md`, and SQLite FTS5 with the tool's suggested fixes. If resolution fails, report the error and say the file checks were skipped. A diagnostic response with failed checks still confirms the MCP connection.
 
-Consulta el [ejemplo de ingesta](references/example.md) cuando una fuente mezcle un incidente, un procedimiento y una propuesta.
+If `wiki_doctor` is missing, try `wiki_configure` with `action: get` and the same selector to distinguish an older server from a disconnected one. If it responds, report the connection and any resolved path and source (a successful response without a source indicates the default), and ask the user to update the server checkout, run `npm ci --prefix mcp`, and reconnect. If the MCP is unavailable or the request fails at the transport, direct the user to register or check the local stdio server with `node` and the absolute path to `mcp/server.js`, verify dependencies were installed with `npm ci --prefix mcp`, and reconnect or restart the client. Mark any checks that could not run as unverified. For a tool error on a live connection, report the error and suggest checking the server log and reconnecting.
+
+During doctor, only call the diagnostic or the read-only connection check above. Skip ingestion, setting changes, sync configuration, sync providers, search, and reindexing.
+
+## Save documentation
+
+1. Read the full source and resolve the wiki with `wiki_configure` and `action: get` using the context above. Keep the returned `root` for all writes. Read `index.md` and `labels.md` with `wiki_read`. If classification rules are missing, explain how to initialize the folder with the `wiki/` template. If the MCP is disconnected, explain how to connect it before saving.
+2. Extract each claim separately. Record the source, content date, and whether the claim describes an event, current state, procedure, approved decision, or proposal. Leave unverified claims pending.
+3. Identify the canonical note for each claim. Search by topic with `wiki_search` or `wiki_list` and read candidate notes with `wiki_read` before creating one. Link confirmed information. Add new information to the canonical note or create a note for a new subject. If two sources disagree about the current state, present both and retain the existing fact until the discrepancy is resolved.
+4. Distribute material that covers several topics. Keep meeting records in `History/Meetings/`. Keep incident timelines in `History/incidents/` and link to their procedures in `Processes/Runbooks/`. Save the need and its evidence in `Opportunities/`. For a cross-cutting solution under consideration, create a note in `Decisions/` with `type: decision` and `status: proposed`, and link it to the opportunity. For a single service, link to its ADR when available. Update an architecture note only if the source supports it as current. Keep historical records in `History/Records/` until someone confirms what still applies.
+5. Prepare one note per topic with `type`, `tags`, and `summary` in the frontmatter, a traceable source, and relative Markdown links. Follow the format of neighboring notes. Call `wiki_ingest` for each note with the initial `root`, the relative `path`, the complete Markdown, and `expectedRevision`. Use `null` for a new note or the revision returned by `wiki_read` for an existing note. If the content changed, read it again and reconcile before retrying. If the destination changed, confirm it before writing.
+6. If the index needs new links, update it using `wiki_ingest` with its revision. Check the links and summarize confirmed writes, conflicts, and pending work.
+
+See the [ingestion example](references/example.md) for a source that combines an incident, a procedure, and a proposal.
