@@ -2,13 +2,13 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "Ingesta de releases de GitHub",
-    "locale": "es",
+    "title": "GitHub release ingestion",
+    "locale": "en",
     "output": "github-release-ingestion.html",
     "quality_profile": "showcase",
     "repository": {
       "url": "git@github.com:devmasx/docs-ingestion.git",
-      "revision": "e2819d5013caba043498b520525e34f8b5733da2",
+      "revision": "c16b11245473836d37210b0cecb1bbecda18c7a6",
       "link_mode": "local-only"
     }
   },
@@ -20,7 +20,7 @@
       "id": "github",
       "type": "cloud",
       "label": "GitHub",
-      "sublabel": "Releases del repositorio",
+      "sublabel": "Published releases",
       "sources": [
         {
           "path": ".agents/skills/ingest-github-releases/SKILL.md",
@@ -33,12 +33,17 @@
       "id": "source",
       "type": "backend",
       "label": "ingest-github-releases",
-      "sublabel": "Descarga y selección",
+      "sublabel": "Source identity and comparison",
       "sources": [
         {
           "path": ".agents/skills/ingest-github-releases/SKILL.md",
-          "line": 12,
-          "end_line": 26
+          "line": 24,
+          "end_line": 40
+        },
+        {
+          "path": ".agents/skills/ingest-github-releases/release-sources.mjs",
+          "line": 86,
+          "end_line": 116
         }
       ]
     },
@@ -46,12 +51,12 @@
       "id": "ingestion",
       "type": "backend",
       "label": "docs-ingestion",
-      "sublabel": "Clasificación y conciliación",
+      "sublabel": "Classification and reconciliation",
       "sources": [
         {
-          "path": ".agents/skills/docs-ingestion/SKILL.md",
-          "line": 25,
-          "end_line": 30
+          "path": ".agents/skills/ingest-github-releases/SKILL.md",
+          "line": 44,
+          "end_line": 49
         }
       ]
     },
@@ -59,8 +64,13 @@
       "id": "mcp",
       "type": "backend",
       "label": "MCP docs-ingestion",
-      "sublabel": "Valida la wiki de destino",
+      "sublabel": "Reads and revision-checked writes",
       "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 196,
+          "end_line": 210
+        },
         {
           "path": "mcp/server.js",
           "line": 232,
@@ -71,13 +81,18 @@
     {
       "id": "wiki",
       "type": "database",
-      "label": "Wiki local",
-      "sublabel": "Notas Markdown",
+      "label": "Local wiki",
+      "sublabel": "Markdown with source manifests",
       "sources": [
         {
+          "path": ".agents/skills/ingest-github-releases/SKILL.md",
+          "line": 46,
+          "end_line": 49
+        },
+        {
           "path": "mcp/filesystem.js",
-          "line": 77,
-          "end_line": 105
+          "line": 87,
+          "end_line": 102
         }
       ]
     }
@@ -87,25 +102,42 @@
       "id": "download",
       "from": "source",
       "to": "github",
-      "label": "Solicita páginas"
+      "label": "Fetches release pages"
     },
     {
       "id": "handoff",
       "from": "source",
       "to": "ingestion",
-      "label": "Notas y enlaces"
+      "label": "Passes new or reviewed releases"
     },
     {
       "id": "save",
       "from": "ingestion",
       "to": "mcp",
-      "label": "wiki_ingest"
+      "label": "Calls wiki_ingest"
     },
     {
       "id": "write",
       "from": "mcp",
       "to": "wiki",
-      "label": "Guarda con revisión"
+      "label": "Saves note and marker"
+    },
+    {
+      "id": "scan",
+      "from": "source",
+      "to": "mcp",
+      "label": "Lists and reads notes"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Repeat imports",
+      "items": [
+        "Unchanged → zero writes",
+        "Changed or URL-only → review",
+        "Partial → reconcile pending paths"
+      ]
     }
   ]
 }
