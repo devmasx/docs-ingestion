@@ -1,32 +1,47 @@
 ---
 name: docs-ingestion
-description: Incorpora reuniones, tickets, documentos o texto a una wiki Markdown, separa hechos, sucesos, procedimientos y decisiones, resuelve duplicados y elige la nota y carpeta canónicas.
+description: Ingest or preview meetings, tickets, documents, and text in a Markdown wiki. Classify claims, reconcile duplicates and conflicts, and choose canonical notes.
 ---
 
-# Ingesta de documentación
+# Documentation ingestion
 
-## Elegir una wiki
+## Choose the mode
 
-En clientes con comandos de barra, usa `/docs-ingestion` con los subcomandos siguientes. Acepta las mismas instrucciones en lenguaje natural. Ejecuta el subcomando y devuelve la ruta resuelta, sin iniciar una ingesta.
+- Use preview mode for `/docs-ingestion --dry-run <source>` or a plain-language request to preview, dry-run, or show what ingestion would change. The source can be supplied in the conversation or retrieved by a source skill. Carry preview mode through any source-skill handoff. If the source is missing, ask for it.
+- Use write mode for a request to ingest or save documentation without a preview request.
+- Treat preview as a read-only request even when the wiki has first-use sync enabled. Do not initialize the wiki, change its configuration, edit files, call `wiki_ingest`, or invoke pull, push, or provider sync. Do not count preview as the wiki's first sync-capable use. If the request combines preview with a sync command, keep the preview local and explain that sync is a separate operation.
 
-- `use <perfil>`: llama a `wiki_configure` con `action: get` y `profile`. Usa ese perfil para las operaciones de esta conversación hasta que el usuario elija otro o cambie de carpeta de trabajo.
-- `auto`: vuelve a detectar la wiki desde la carpeta de trabajo. Descarta el perfil elegido en la conversación.
-- `where`: consulta y muestra el perfil, si lo hay, y la ruta resuelta para el contexto actual.
-- `pull` o `push`: usa la skill `wiki-sync` para sincronizar la wiki de este contexto.
-- `list`: muestra los perfiles guardados mediante `wiki_configure` con `action: list`.
-- `save <perfil> <ruta absoluta>`: guarda el perfil mediante `wiki_configure` con `action: save`. La carpeta debe existir.
+## Choose a wiki
 
-Para detectar la wiki automáticamente, pasa `cwd` con la ruta absoluta de la carpeta de trabajo del usuario, incluso si es un subdirectorio. Usa la carpeta de trabajo que comunica el cliente o aquella a la que el usuario pidió moverse. Si no está disponible, determina la ruta con `pwd` cuando el cliente permita ejecutar comandos en el workspace. Si hay un perfil explícito, pasa `profile`. Usa el mismo selector en `wiki_configure`, `wiki_list`, `wiki_read`, `wiki_search` y `wiki_ingest`. Resuelve de nuevo el contexto al comenzar cada tarea. Si la configuración devuelve `source: default`, indica que se usará la wiki predeterminada antes de guardar. Usa `action: set` solo cuando el usuario pida cambiar esa configuración predeterminada.
+In clients with slash commands, use `/docs-ingestion` with the following subcommands. Accept equivalent plain-language instructions. Run the subcommand and report the resolved path where applicable, then stop without ingesting.
 
-En el primer uso de cada wiki durante una conversación, antes de leer o guardar documentación, consulta `wiki_sync_config` con el mismo selector. Si hay sincronización configurada, usa la skill `wiki-sync` para intentar el pull según `pull_on_open`. Si falta la skill o la conexión, indica qué falta y sigue con las notas locales disponibles. Los subcomandos de inspección como `where` y `list` solo muestran información.
+- `use <profile>` calls `wiki_configure` with `action: get` and `profile`. Use that profile for operations in this conversation until the user chooses another or changes working directories.
+- `auto` returns to wiki discovery from the working directory. Clear the profile selected in the conversation.
+- `where` shows the profile, if any, and resolved path for the current context.
+- `pull` and `push` use the `wiki-sync` skill to synchronize the wiki for this context.
+- `list` shows saved profiles using `wiki_configure` with `action: list`.
+- `save <profile> <absolute path>` saves a profile with `wiki_configure` and `action: save`. The directory must exist.
 
-## Guardar documentación
+For automatic discovery, pass the absolute working directory as `cwd`, even when it is a subdirectory. Use the directory supplied by the client or the one the user asked to switch to. If unavailable, use `pwd` when the client can run commands in the workspace. If a profile is selected, pass `profile`. Use the same selector for configuration, listing, reading, searching, and writing. Resolve the context again at the start of each task. If the response returns `source: default`, identify the default wiki before saving or in the preview. Use `action: set` only when the user asks to change the default configuration.
 
-1. Lee la fuente completa y resuelve la wiki con `wiki_configure` y `action: get` según el contexto anterior. Conserva el `root` devuelto para todas las escrituras. Lee `index.md` y `labels.md` con `wiki_read`. Si faltan las reglas de clasificación, indica cómo inicializar la carpeta con la plantilla de `wiki/`. Si el MCP no está conectado, explica cómo conectarlo antes de guardar.
-2. Extrae afirmaciones por separado. Registra la fuente, fecha del contenido y si cada afirmación describe lo sucedido, algo vigente, un procedimiento, una decisión aprobada o una propuesta. Conserva como pendiente lo que no se pueda verificar.
-3. Identifica qué nota es dueña de cada afirmación. Busca por tema con `wiki_search` o `wiki_list` y lee las candidatas con `wiki_read` antes de crear una nota. Lo confirmado se enlaza. Lo nuevo se añade a la nota canónica o crea una nota si cubre un tema nuevo. Si dos fuentes discrepan sobre lo vigente, presenta ambas y conserva el dato existente hasta que se aclare.
-4. Si la fuente mezcla memorias, reparte su contenido. Una reunión conserva lo dicho en `History/Meetings/`. Un incidente conserva su cronología en `History/incidents/` y enlaza su procedimiento en `Processes/Runbooks/`. Guarda la necesidad y su evidencia en `Opportunities/`. Si el equipo quiere evaluar una solución transversal, crea una nota `type: decision` con `status: proposed` en `Decisions/` y enlázala a la oportunidad. Si afecta a un solo servicio, enlaza a su ADR cuando exista. Actualiza una nota de arquitectura solo si la fuente respalda que describe el estado actual. Un archivo histórico queda en `History/Records/` hasta que alguien confirme qué sigue vigente.
-5. Prepara una nota por tema con `type`, `tags` y `summary` en el frontmatter, fuente trazable y enlaces Markdown relativos. Lee las notas vecinas para seguir su formato. Llama a `wiki_ingest` por cada nota con el `root` inicial, la ruta relativa en `path`, el Markdown completo y `expectedRevision`. Usa `null` para una nota nueva o la revisión que devolvió `wiki_read` para una nota existente. Si cambió el contenido, vuelve a leer y concilia antes de reintentar. Si cambió el destino, confírmalo antes de escribir.
-6. Si el índice necesita enlaces nuevos, actualízalo mediante `wiki_ingest` con su revisión. Comprueba los enlaces y resume las escrituras confirmadas por el MCP, los conflictos y lo que quede pendiente.
+On the first sync-capable use of each wiki in a conversation, check `wiki_sync_config` with the same selector before reading or saving documentation. If sync is configured, use the `wiki-sync` skill to attempt a pull according to `pull_on_open`. If the skill or connection is missing, explain what is missing and continue with the local notes. Inspection commands such as `where` and `list`, and preview mode, skip this hook.
 
-Consulta el [ejemplo de ingesta](references/example.md) cuando una fuente mezcle un incidente, un procedimiento y una propuesta.
+## Build the ingestion plan
+
+1. Read the full source and resolve the wiki with `wiki_configure` and `action: get` using the context above. Keep the returned `root` for the plan and any writes. Run the first-use sync check only in write mode. Read `index.md` and `labels.md` with `wiki_read`. If classification rules are missing, explain how to initialize the folder from the `wiki/` template and report that planning is blocked. If the MCP is disconnected, explain how to connect it.
+2. Extract claims individually. Record the source, the date of the content, and whether each claim describes an event, a current fact, a procedure, an approved decision, or a proposal. Keep unverifiable claims pending.
+3. Identify the canonical note for each claim. Find candidates by topic with `wiki_search` or `wiki_list` and inspect them with `wiki_read` before proposing a new note. In preview, use `wiki_list` and `wiki_read` so candidate discovery also avoids refreshing the SQLite search index. Link to confirmed information. Add new information to the canonical note or plan a new note for a new topic. When sources disagree about what is current, present both and preserve the existing fact until the conflict is resolved.
+4. Route mixed material by purpose. Record what was said in a meeting in `History/Meetings/`. Keep an incident timeline in `History/incidents/` and link to its procedure in `Processes/Runbooks/`. Record a need and its evidence in `Opportunities/`. If the team wants to evaluate a cross-cutting solution, prepare a note with `type: decision` and `status: proposed` in `Decisions/` and link it to the opportunity. For a single service, link to its ADR when one exists. Update an architecture note only if the source supports the current state. Keep historical files in `History/Records/` until someone confirms what remains current.
+5. Prepare one note per topic with `type`, `tags`, and `summary` in the frontmatter, traceable sources, and relative Markdown links. Read nearby notes to match their format. Record the relative path, whether to create or update it, and its proposed content and expected revision. Record duplicate or unchanged notes as skips, with reasons. Flag unresolved conflicts or unverifiable claims for review and identify the affected note or topic and what needs confirming. Determine which links, if any, should change in `index.md` and check that their targets exist or are planned.
+
+See the [ingestion example](references/example.md) when a source mixes an incident, a procedure, and a proposal.
+
+## Preview the plan
+
+Report the selected profile if present, the absolute wiki root, and that the preview uses the local wiki without syncing. List the note paths under **Create**, **Update**, **Skip**, and **Review**, with a short reason or description of the proposed change for each. Surface empty groups or an entirely unchanged plan. List proposed link changes in `index.md`, or say that no index edits are needed. Distinguish unresolved review items from proposed writes. End after reporting the plan. A later request to apply it starts write mode and rechecks the wiki and revisions against the current notes.
+
+## Apply the plan
+
+Call `wiki_ingest` for each planned creation or update with the original `root`, the relative `path`, the full Markdown, and `expectedRevision`. Use `null` for a new note or the revision returned by `wiki_read` for an existing note. If the content changed, reread and reconcile before retrying. If the destination changed, confirm it before writing.
+
+Apply planned `index.md` edits with `wiki_ingest` and its revision, linking only to notes that exist after the write attempts. Check the links and summarize the writes confirmed by the MCP, conflicts, and pending items.
