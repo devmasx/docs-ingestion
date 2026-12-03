@@ -14,6 +14,14 @@ La wiki se puede abrir en cualquier editor Markdown. El MCP se ejecuta en tu má
 
 ![Árbol de carpetas y documentos de la wiki](docs/wiki-tree.svg)
 
+## Elegir la carpeta de la wiki
+
+Una vez conectado el MCP, puedes decirle al agente **«Usa `/ruta/a/mi-wiki` como carpeta de la wiki»**. El agente llama a `wiki_configure` con `action: "set"` y la ruta absoluta de una carpeta local existente. Si partes de una carpeta vacía, copia allí la plantilla de [`wiki/`](wiki/).
+
+Las consultas y las nuevas ingestas usan la carpeta elegida desde la siguiente llamada. La selección se conserva al reiniciar el MCP. Con `action: "get"` puedes consultar la carpeta activa y con `action: "reset"` volver a `wiki/` del clon.
+
+Si tu cliente tenía abierto el MCP antes de actualizar el repo, reinícialo una vez para que cargue las herramientas nuevas.
+
 ## Instalar la skill en otro proyecto
 
 Desde la raíz del proyecto de destino, usa la CLI de [skills.sh](https://skills.sh/).
