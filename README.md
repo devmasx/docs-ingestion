@@ -2,6 +2,34 @@
 
 **Your first persistent memory for AI agents.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
 
+## Set up with one prompt
+
+Paste this into your coding agent:
+
+```text
+Set up docs-ingestion as my personal Markdown wiki and persistent memory.
+Use https://github.com/devmasx/docs-ingestion and carry out the setup for me.
+
+1. Reuse an existing checkout or clone the repository into a stable local
+   folder. Install the docs-ingestion skill for the agent I'm using.
+2. Run npm ci --prefix mcp from the checkout. Register a local stdio MCP
+   server named docs-ingestion in this client's configuration. Use node
+   with the absolute path to mcp/server.js and preserve my other settings.
+3. Reuse the wiki I've already configured, if any. Otherwise, create a
+   Memory folder in my home directory. If I've provided an Obsidian vault
+   path, use a Memory folder inside that vault instead. Copy the wiki/
+   template into a new or empty destination without overwriting my notes.
+4. Call wiki_configure with action set, backend filesystem, and the wiki's
+   absolute path. Verify the active path and read index.md and labels.md
+   through the MCP server.
+5. Tell me where my wiki is and how to open it in Obsidian. If this client
+   needs a restart before the MCP tools become available, finish the local
+   setup first, then tell me what to ask in the new session to finish
+   configuration and verify the wiki.
+
+If the repository isn't accessible, tell me which GitHub access is needed.
+```
+
 ## Save your first memory
 
 With the [local MCP server](mcp/README.md) connected, try this with a real decision:
