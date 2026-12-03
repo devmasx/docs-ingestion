@@ -1,10 +1,20 @@
 # docs-ingestion
 
+**Tu primera memoria persistente para agentes de IA.** Una wiki personal en Markdown que puedes leer, editar y usar con Obsidian. Guarda lo que quieras recuperar en otra sesión, desde una decisión de proyecto hasta un procedimiento que usas a menudo.
+
+## Guarda tu primera memoria
+
+Con el [MCP local](mcp/README.md) conectado, prueba este recorrido con una decisión real:
+
+1. **Guárdala.** Pásale al agente una nota o conversación y pídele «Usa la skill de ingesta para guardar por qué elegimos esta herramienta y enlaza la fuente». También puedes escribir el archivo Markdown tú mismo o partir de notas que ya tengas.
+2. **Léela y corrígela.** Abre `index.md` en la carpeta de la wiki. Sigue el enlace a la decisión y edita el archivo en Obsidian o en tu editor.
+3. **Recupérala en otra sesión.** Pregunta «¿Por qué elegimos esta herramienta? Busca la decisión en mi wiki y muéstrame el archivo original». El agente puede buscar y leer tu versión editada desde el MCP.
+
+Los archivos Markdown son la fuente de verdad. Puedes usar la wiki para tus decisiones, notas de aprendizaje y procedimientos personales. La misma carpeta sirve para navegar por la documentación y para recuperar contexto en otra sesión.
+
 ![Demostración animada de la ingesta y su clasificación por carpetas](docs/ingesta-animada.gif)
 
 [Descargar la demo interactiva](docs/ingesta-animada.html) y abrirla en el navegador para avanzar paso a paso.
-
-Una wiki en Markdown y una skill para convertir reuniones, tickets, documentos y notas en conocimiento que se pueda encontrar y mantener.
 
 - [Wiki](wiki/index.md) y [reglas de clasificación](wiki/labels.md).
 - [Skill de ingesta](.agents/skills/docs-ingestion/SKILL.md). En Claude Code, abre este repositorio e invoca `/docs-ingestion` con la fuente. Codex descubre la misma skill desde `.agents/skills/` al trabajar en el clon.
@@ -13,6 +23,17 @@ Una wiki en Markdown y una skill para convertir reuniones, tickets, documentos y
 La wiki se puede abrir en cualquier editor Markdown. El MCP se ejecuta en tu máquina mediante stdio, sin despliegue. Por defecto, la ingesta escribe en `wiki/` del clon. Puedes elegir otra carpeta local con `wiki_configure`.
 
 ![Árbol de carpetas y documentos de la wiki](docs/wiki-tree.svg)
+
+## Usa la wiki con Obsidian
+
+- **Si estás empezando**, abre la carpeta de la wiki con la opción [Abrir carpeta como bóveda](https://obsidian.md/help/vault) y entra en `index.md`.
+- **Si ya tienes una bóveda**, crea dentro una carpeta como `Memoria/`, copia allí el contenido de [`wiki/`](wiki/) y configura esa subcarpeta como destino del MCP. La memoria queda al lado de tus notas personales y puedes enlazarlas desde Obsidian.
+
+Obsidian y el agente trabajan con los mismos archivos locales. Una edición en Obsidian queda disponible para la siguiente lectura del agente sin exportar ni importar notas.
+
+## Búsqueda en la wiki
+
+El MCP ya permite buscar texto y abrir la nota original. La evolución propuesta es un portal web local para navegar y leer la wiki y un índice SQLite FTS5 reconstruible para que el portal y el agente busquen sobre los mismos Markdown.
 
 ## Elegir la carpeta de la wiki
 
