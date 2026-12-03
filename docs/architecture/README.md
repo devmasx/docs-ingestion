@@ -19,3 +19,9 @@ The source skill retrieves release notes and hands them to the shared ingestion 
 ![GitHub release notes flow through the source skill, docs-ingestion, and the wiki MCP](github-release-ingestion.svg)
 
 [Archify source](github-release-ingestion.json)
+
+## Setup diagnostics
+
+![The MCP resolves the wiki, reads the required Markdown files, and probes SQLite FTS5 in memory.](wiki-doctor.svg)
+
+[Archify source](wiki-doctor.json)

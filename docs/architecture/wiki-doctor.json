@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Wiki setup diagnostics",
+    "locale": "en",
+    "output": "wiki-doctor.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:devmasx/docs-ingestion.git",
+      "revision": "fc15b8c2d39548ee0c7901e268438bc0e095326a",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "Agent",
+      "sublabel": "Slash command or plain language",
+      "sources": [
+        {
+          "path": ".agents/skills/docs-ingestion/SKILL.md",
+          "line": 24,
+          "end_line": 30
+        }
+      ],
+      "pos": [
+        40,
+        196
+      ]
+    },
+    {
+      "id": "doctor",
+      "type": "backend",
+      "label": "MCP diagnostic",
+      "sublabel": "Connection and check results",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 196,
+          "end_line": 207
+        },
+        {
+          "path": "mcp/server.js",
+          "line": 209,
+          "end_line": 235
+        }
+      ],
+      "pos": [
+        330,
+        196
+      ]
+    },
+    {
+      "id": "selection",
+      "type": "backend",
+      "label": "Wiki resolver",
+      "sublabel": "Profile, project, or default",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 134,
+          "end_line": 150
+        }
+      ],
+      "pos": [
+        330,
+        88
+      ]
+    },
+    {
+      "id": "notes",
+      "type": "database",
+      "label": "Required Markdown",
+      "sublabel": "index.md and labels.md",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 187,
+          "end_line": 194
+        },
+        {
+          "path": "mcp/server.js",
+          "line": 224,
+          "end_line": 229
+        }
+      ],
+      "pos": [
+        635,
+        40
+      ]
+    },
+    {
+      "id": "fts5",
+      "type": "database",
+      "label": "In-memory SQLite",
+      "sublabel": "FTS5 with trigram tokenizer",
+      "sources": [
+        {
+          "path": "mcp/search-index.js",
+          "line": 9,
+          "end_line": 14
+        },
+        {
+          "path": "mcp/search-index.js",
+          "line": 25,
+          "end_line": 33
+        }
+      ],
+      "pos": [
+        635,
+        196
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "call",
+      "from": "agent",
+      "to": "doctor",
+      "label": "wiki_doctor"
+    },
+    {
+      "id": "resolve",
+      "from": "doctor",
+      "to": "selection",
+      "label": "Resolve context"
+    },
+    {
+      "id": "read",
+      "from": "doctor",
+      "to": "notes",
+      "label": "Read if resolved"
+    },
+    {
+      "id": "probe",
+      "from": "doctor",
+      "to": "fts5",
+      "label": "Create test table"
+    }
+  ]
+}
