@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Local Markdown search",
+    "locale": "en",
+    "output": "sqlite-search.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:devmasx/docs-ingestion.git",
+      "revision": "2e7f47acb190d1e48d7a4a00b2d9c05862bb02fd",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "Agent",
+      "sublabel": "Search the selected wiki",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 212,
+          "end_line": 222
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "type": "backend",
+      "label": "Search and refresh",
+      "sublabel": "Changed paths and file revisions",
+      "sources": [
+        {
+          "path": "mcp/search-index.js",
+          "line": 42,
+          "end_line": 67
+        },
+        {
+          "path": "mcp/search-index.js",
+          "line": 99,
+          "end_line": 118
+        }
+      ]
+    },
+    {
+      "id": "markdown",
+      "type": "database",
+      "label": "Markdown files",
+      "sublabel": "Authoritative notes",
+      "sources": [
+        {
+          "path": "mcp/filesystem.js",
+          "line": 113,
+          "end_line": 138
+        }
+      ]
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite FTS5",
+      "sublabel": "One index per wiki",
+      "sources": [
+        {
+          "path": "mcp/search-index.js",
+          "line": 16,
+          "end_line": 34
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "agent-to-search",
+      "from": "agent",
+      "to": "search",
+      "label": "wiki_search"
+    },
+    {
+      "id": "search-to-markdown",
+      "from": "search",
+      "to": "markdown",
+      "label": "Read changes"
+    },
+    {
+      "id": "search-to-sqlite",
+      "from": "search",
+      "to": "sqlite",
+      "label": "Refresh and query"
+    }
+  ]
+}

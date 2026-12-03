@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Wiki synchronization",
+    "locale": "en",
+    "output": "wiki-sync.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:devmasx/docs-ingestion.git",
+      "revision": "2e7f47acb190d1e48d7a4a00b2d9c05862bb02fd",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "agent",
+      "type": "backend",
+      "label": "Agent sync skill",
+      "sublabel": "First-use pull or explicit push",
+      "sources": [
+        {
+          "path": ".agents/skills/wiki-sync/SKILL.md",
+          "line": 8,
+          "end_line": 11
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "type": "database",
+      "label": "Local wiki",
+      "sublabel": "Markdown and sync.yml",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 187,
+          "end_line": 194
+        },
+        {
+          "path": "mcp/server.js",
+          "line": 232,
+          "end_line": 245
+        }
+      ]
+    },
+    {
+      "id": "provider",
+      "type": "backend",
+      "label": "Provider skill",
+      "sublabel": "Drive, GitHub, Notion or custom",
+      "sources": [
+        {
+          "path": ".agents/skills/wiki-sync/SKILL.md",
+          "line": 9,
+          "end_line": 13
+        },
+        {
+          "path": ".agents/skills/wiki-sync/references/sync-contract.md",
+          "line": 1,
+          "end_line": 5
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "type": "cloud",
+      "label": "Remote wiki",
+      "sublabel": "User-configured provider MCP",
+      "sources": [
+        {
+          "path": ".agents/skills/wiki-sync-github/SKILL.md",
+          "line": 8,
+          "end_line": 12
+        },
+        {
+          "path": ".agents/skills/wiki-sync-google-drive/SKILL.md",
+          "line": 8,
+          "end_line": 12
+        },
+        {
+          "path": ".agents/skills/wiki-sync-notion/SKILL.md",
+          "line": 8,
+          "end_line": 14
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "agent-to-local",
+      "from": "agent",
+      "to": "local",
+      "label": "Read config and apply pull"
+    },
+    {
+      "id": "agent-to-provider",
+      "from": "agent",
+      "to": "provider",
+      "label": "Dispatch by skill name"
+    },
+    {
+      "id": "provider-to-remote",
+      "from": "provider",
+      "to": "remote",
+      "label": "Read or authorized write"
+    }
+  ]
+}

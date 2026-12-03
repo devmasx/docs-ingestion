@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Wiki selection",
+    "locale": "en",
+    "output": "wiki-contexts.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:devmasx/docs-ingestion.git",
+      "revision": "2e7f47acb190d1e48d7a4a00b2d9c05862bb02fd",
+      "link_mode": "local-only"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "agent",
+      "type": "external",
+      "label": "Agent",
+      "sublabel": "Working directory or profile",
+      "sources": [
+        {
+          "path": ".agents/skills/docs-ingestion/SKILL.md",
+          "line": 8,
+          "end_line": 19
+        }
+      ]
+    },
+    {
+      "id": "resolver",
+      "type": "backend",
+      "label": "MCP context resolver",
+      "sublabel": "Profile takes precedence",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 134,
+          "end_line": 150
+        }
+      ]
+    },
+    {
+      "id": "profiles",
+      "type": "database",
+      "label": "Saved profile",
+      "sublabel": "Named Markdown location",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 134,
+          "end_line": 138
+        }
+      ]
+    },
+    {
+      "id": "project",
+      "type": "database",
+      "label": "Project wiki",
+      "sublabel": "Nearest .wiki folder or marker",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 108,
+          "end_line": 131
+        }
+      ]
+    },
+    {
+      "id": "default",
+      "type": "database",
+      "label": "Default wiki",
+      "sublabel": "Personal fallback",
+      "sources": [
+        {
+          "path": "mcp/server.js",
+          "line": 139,
+          "end_line": 145
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "agent-to-resolver",
+      "from": "agent",
+      "to": "resolver",
+      "label": "MCP context"
+    },
+    {
+      "id": "resolver-to-profiles",
+      "from": "resolver",
+      "to": "profiles",
+      "label": "Explicit profile"
+    },
+    {
+      "id": "resolver-to-project",
+      "from": "resolver",
+      "to": "project",
+      "label": "Project marker found"
+    },
+    {
+      "id": "resolver-to-default",
+      "from": "resolver",
+      "to": "default",
+      "label": "No project marker"
+    }
+  ]
+}
