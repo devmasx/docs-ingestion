@@ -18,13 +18,22 @@ In clients with slash commands, use `/docs-ingestion` with the following subcomm
 - `use <profile>` calls `wiki_configure` with `action: get` and `profile`. Use that profile for operations in this conversation until the user chooses another or changes working directories.
 - `auto` returns to wiki discovery from the working directory. Clear the profile selected in the conversation.
 - `where` shows the profile, if any, and resolved path for the current context.
+- `doctor` checks the current setup as described below.
 - `pull` and `push` use the `wiki-sync` skill to synchronize the wiki for this context.
 - `list` shows saved profiles using `wiki_configure` with `action: list`.
 - `save <profile> <absolute path>` saves a profile with `wiki_configure` and `action: save`. The directory must exist.
 
-For automatic discovery, pass the absolute working directory as `cwd`, even when it is a subdirectory. Use the directory supplied by the client or the one the user asked to switch to. If unavailable, use `pwd` when the client can run commands in the workspace. If a profile is selected, pass `profile`. Use the same selector for configuration, listing, reading, searching, and writing. Resolve the context again at the start of each task. If the response returns `source: default`, identify the default wiki before saving or in the preview. Use `action: set` only when the user asks to change the default configuration.
+For automatic discovery, pass the absolute working directory as `cwd`, even when it is a subdirectory. Use the directory supplied by the client or the one the user asked to switch to. If unavailable, use `pwd` when the client can run commands in the workspace. If a profile is selected, pass `profile`. Use the same selector for configuration, listing, reading, searching, writing, and diagnostics. Resolve the context again at the start of each task. If the response returns `source: default`, identify the default wiki before saving or in the preview. Use `action: set` only when the user asks to change the default configuration.
 
-On the first sync-capable use of each wiki in a conversation, check `wiki_sync_config` with the same selector before reading or saving documentation. If sync is configured, use the `wiki-sync` skill to attempt a pull according to `pull_on_open`. If the skill or connection is missing, explain what is missing and continue with the local notes. Inspection commands such as `where` and `list`, and preview mode, skip this hook.
+On the first sync-capable use of each wiki in a conversation, check `wiki_sync_config` with the same selector before reading or saving documentation. If sync is configured, use the `wiki-sync` skill to attempt a pull according to `pull_on_open`. If the skill or connection is missing, explain what is missing and continue with the local notes. Inspection commands such as `where`, `list`, and `doctor` skip this hook, as does preview mode.
+
+## Diagnose setup
+
+For `/docs-ingestion doctor` or a request such as “Check my docs-ingestion setup,” call `wiki_doctor` with the current selector. Report the MCP connection, absolute wiki path, selection source (`profile`, `project`, or `default`), and profile name or project directory when supplied. Report the status of `index.md`, `labels.md`, and SQLite FTS5 with the tool's suggested fixes. If resolution fails, report the error and say the file checks were skipped. A diagnostic response with failed checks still confirms the MCP connection.
+
+If `wiki_doctor` is missing, try `wiki_configure` with `action: get` and the same selector to distinguish an older server from a disconnected one. If it responds, report the connection and any resolved path and source (a successful response without a source indicates the default), and ask the user to update the server checkout, run `npm ci --prefix mcp`, and reconnect. If the MCP is unavailable or the request fails at the transport, direct the user to register or check the local stdio server with `node` and the absolute path to `mcp/server.js`, verify dependencies were installed with `npm ci --prefix mcp`, and reconnect or restart the client. Mark any checks that could not run as unverified. For a tool error on a live connection, report the error and suggest checking the server log and reconnecting.
+
+During doctor, only call the diagnostic or the read-only connection check above. Skip ingestion, setting changes, sync configuration, sync providers, search, and reindexing.
 
 ## Build the ingestion plan
 

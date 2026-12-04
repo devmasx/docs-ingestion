@@ -35,3 +35,9 @@ The source skill produces a local JSON export or hands issue snapshots to the sh
 ![Jira issues become normalized snapshots for JSON export, wiki preview, or Markdown writes.](jira-ingestion.svg)
 
 [Archify source](jira-ingestion.json)
+
+## Setup diagnostics
+
+![The MCP resolves the wiki, reads the required Markdown files, and probes SQLite FTS5 in memory.](wiki-doctor.svg)
+
+[Archify source](wiki-doctor.json)

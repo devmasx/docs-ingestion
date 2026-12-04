@@ -6,7 +6,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { resolveDirectory } from './filesystem.js';
-import { searchIndex } from './search-index.js';
+import { probeFts5, searchIndex } from './search-index.js';
 import { storageBackends } from './storage.js';
 import { readSyncConfig } from './sync-config.js';
 
@@ -182,6 +182,57 @@ server.registerTool('wiki_configure', {
   }
   if (action !== 'save') await writeConfig(configPath, config);
   return response(config);
+});
+
+async function doctorNote(wiki, path) {
+  try {
+    if (await wiki.read(path)) return { status: 'ok' };
+    return { status: 'missing', message: `Copy ${path} from the bundled wiki/ template into the resolved wiki folder.` };
+  } catch (error) {
+    return { status: 'error', message: `Make sure ${path} is a readable, regular Markdown file. ${error.message}` };
+  }
+}
+
+server.registerTool('wiki_doctor', {
+  description: 'Diagnose the MCP connection, wiki selection, required Markdown files, and SQLite FTS5 without writing files or syncing.',
+  inputSchema: contextSchema,
+  annotations: { readOnlyHint: true },
+}, async (context) => {
+  const fts5Check = probeFts5().then(
+    () => ({ status: 'ok' }),
+    (error) => ({
+      status: 'error',
+      message: `Use Node.js 22.13 or later with SQLite FTS5 and the trigram tokenizer for the MCP server, then restart it. ${error.message}`,
+    }),
+  );
+
+  let active;
+  try {
+    active = await activeBackend(context);
+  } catch (error) {
+    return response({
+      connected: true,
+      wiki: {
+        status: 'error',
+        message: `Check the selected profile, project wiki marker, or default wiki settings and ensure the folder exists. ${error.message}`,
+      },
+      files: null,
+      fts5: await fts5Check,
+    });
+  }
+
+  const { config, wiki } = active;
+  const [index, labels, fts5] = await Promise.all([
+    doctorNote(wiki, 'index.md'),
+    doctorNote(wiki, 'labels.md'),
+    fts5Check,
+  ]);
+  return response({
+    connected: true,
+    wiki: { status: 'ok', ...config, source: config.source ?? 'default' },
+    files: { 'index.md': index, 'labels.md': labels },
+    fts5,
+  });
 });
 
 server.registerTool('wiki_sync_config', {

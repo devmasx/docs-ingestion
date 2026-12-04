@@ -27,12 +27,20 @@ personal Markdown wiki using https://github.com/devmasx/docs-ingestion.
    folder in my home directory, or inside my Obsidian vault if I've given
    you its path. Copy the wiki/ template into a new or empty destination.
    Preserve any existing notes.
-4. Use wiki_configure to set the wiki folder, then verify the active path
-   and read index.md and labels.md through MCP.
+4. Use wiki_configure to set the wiki folder, then run /docs-ingestion doctor.
 5. Tell me where my wiki is and how to open it in Obsidian. If my client
    needs a restart to load the MCP server, finish the local setup first
    and give me the exact prompt to finish verification in a new session.
 ```
+
+### 3. Check your setup
+
+Run `/docs-ingestion doctor` or ask your agent **“Check my docs-ingestion setup.”**
+The check reports the MCP connection, the resolved wiki path and how it was selected
+(profile, project, or default), whether `index.md` and `labels.md` are readable,
+and whether the MCP server runtime supports SQLite FTS5. It gives a fix for each
+failed check and runs without changing notes or settings, refreshing the search
+index, or triggering sync.
 
 ## Save your first memory
 

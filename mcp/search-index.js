@@ -6,13 +6,34 @@ function normalize(text) {
   return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 }
 
-async function openIndex(directory, { backend, root }) {
-  const { DatabaseSync } = await import('node:sqlite').catch((error) => {
+const notesSchema = `
+  CREATE VIRTUAL TABLE IF NOT EXISTS notes USING fts5(
+    search_path, search_body, path UNINDEXED, stamp UNINDEXED, markdown UNINDEXED,
+    tokenize = 'trigram'
+  );
+`;
+
+async function loadSqlite() {
+  return import('node:sqlite').catch((error) => {
     if (error.code === 'ERR_UNKNOWN_BUILTIN_MODULE') {
       throw new Error('SQLite search requires Node.js 22.13 or later with FTS5.');
     }
     throw error;
   });
+}
+
+export async function probeFts5() {
+  const { DatabaseSync } = await loadSqlite();
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(notesSchema);
+  } finally {
+    db.close();
+  }
+}
+
+async function openIndex(directory, { backend, root }) {
+  const { DatabaseSync } = await loadSqlite();
   const key = createHash('sha256').update(JSON.stringify([backend, root])).digest('hex');
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const path = join(directory, key + '.sqlite');
@@ -27,10 +48,7 @@ async function openIndex(directory, { backend, root }) {
         generation INTEGER NOT NULL
       );
       INSERT OR IGNORE INTO index_state VALUES (1, 0);
-      CREATE VIRTUAL TABLE IF NOT EXISTS notes USING fts5(
-        search_path, search_body, path UNINDEXED, stamp UNINDEXED, markdown UNINDEXED,
-        tokenize = 'trigram'
-      );
+      ${notesSchema}
     `);
     return db;
   } catch (error) {
