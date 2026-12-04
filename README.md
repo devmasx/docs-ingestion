@@ -92,6 +92,16 @@ Ask “Preview ingesting Jira issue https://example.atlassian.net/browse/TEAM-12
 
 To create your own workflow for meetings, email, or another source, use [create-ingestion-skills](.agents/skills/create-ingestion-skills/SKILL.md). For example, ask it to read weekly meeting transcripts, filter to the last seven days, and extract approved decisions with timestamps before ingestion.
 
+### Schedule recurring ingestion
+
+Start with the Jira or GitHub releases skill above, or create a custom skill for your source. Test it once with your source connection and destination wiki. Then create a recurring task that names the skill, source, wiki, and cadence. For example, ask it to ingest updates from a Jira project every weekday at 9 a.m. and use issue keys to update existing notes on repeat runs.
+
+- **Claude Code (Anthropic).** Use Desktop scheduled tasks for a local wiki, or Cloud scheduled tasks (formerly Routines) when your cloud environment can reach the source and wiki. [Claude Code scheduling](https://code.claude.com/docs/en/overview#schedule-recurring-tasks)
+- **Codex / ChatGPT (OpenAI).** Use Codex Automations to invoke the skill in the project environment. ChatGPT Scheduled Tasks are another option when the task can reach both the source and the destination through its available tools. [Codex Automations](https://openai.com/index/introducing-the-codex-app/) · [ChatGPT Scheduled Tasks](https://developers.openai.com/training/walkthroughs/scheduled-tasks)
+- **Antigravity / Gemini (Google).** Use `/automation` in Antigravity App to create and enable a recurring run. Gemini Apps also offers Scheduled Actions for workflows that can run with its available tools. [Antigravity Automations](https://antigravity.google/docs/commands/automation) · [Gemini Scheduled Actions](https://support.google.com/gemini/answer/16316416)
+
+For a wiki stored on your computer, schedule the task in an environment that can run the local MCP server and write to the wiki folder.
+
 ## Use the wiki with Obsidian
 
 - **Starting fresh?** Use [Open folder as vault](https://obsidian.md/help/vault) to open the wiki folder in Obsidian, then open `index.md`.
