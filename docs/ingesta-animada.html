@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From one meeting to five notes</title>
+<title>Four sources, one Markdown wiki</title>
 <style>
 :root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--paper:#241932;--panel:#30223f;--border:#594264;--ink:#fff5ee;--soft:#dec8e5;--coral:#ffb19b;--mint:#c8edb8}
 *{box-sizing:border-box}body{margin:0;color:var(--ink)}main{background:var(--paper);border-radius:20px;padding:clamp(16px,4vw,36px);max-width:980px;margin:auto}
@@ -20,14 +20,14 @@ ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55
 </head>
 <body>
 <main>
-<h1>From one meeting to five notes</h1>
-<p>An export failed. See how the skill records what happened, how the team recovered, and what they proposed changing.</p>
-<code class="command"><span aria-hidden="true">❯ </span>/docs-ingestion export-meeting.md</code>
+<h1>Four sources, one Markdown wiki</h1>
+<p>Save notes you paste, GitHub releases, Jira issues, and sprint retrospectives in the same wiki.</p>
+<div class="command" id="request">Ask your agent to ingest a source</div>
 <div class="stage">
   <section class="source" aria-labelledby="input">
-    <h2 id="input">📝 Transcript</h2>
-    <blockquote>“The export failed on Tuesday. We ran it again and checked the row count. The retry took time. What if we added a retry button?”</blockquote>
-    <div class="packet" id="packet">▶ Select Play to start the demo.</div>
+    <h2 id="input">Source types</h2>
+    <blockquote id="excerpt">Pasted notes · GitHub releases · Jira issues · Sprint retrospectives</blockquote>
+    <div class="packet" id="packet">Select Play to see the examples.</div>
   </section>
   <section class="destinations" aria-labelledby="tree">
     <h2 id="tree">📁 wiki/</h2>
@@ -44,25 +44,42 @@ ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55
 <p class="caption" id="caption" aria-live="polite"></p>
 </main>
 <script>
-const folders = [
-  {id:'incident', icon:'🚨', path:'History/incidents/', note:'failed-export.md'},
-  {id:'runbook', icon:'🛠️', path:'Processes/Runbooks/exports/', note:'retry-export.md'},
-  {id:'opportunity', icon:'💡', path:'Opportunities/', note:'manual-export-retries.md'},
-  {id:'decision', icon:'🧭', path:'Decisions/', note:'retry-button.md'},
-  {id:'meeting', icon:'🗒️', path:'History/Meetings/', note:'export-meeting.md'},
-  {id:'knowledge', icon:'📚', path:'Knowledge/Architecture/', note:''}
-];
 const steps = [
-  {piece:'🔎 Read, search, and classify', caption:'The skill reads index.md and labels.md, searches for existing notes about exports, and identifies the distinct statements in the transcript.'},
-  {id:'incident', piece:'⚡ The export failed on Tuesday', caption:'The incident note records when the export failed and how the team recovered.'},
-  {id:'runbook', piece:'🔁 Retry and check the row count', caption:'The verified procedure goes into a runbook for the next incident.'},
-  {id:'opportunity', piece:'⏱️ Manual retries take time', caption:'The opportunity note records the extra work and the available evidence.'},
-  {id:'decision', piece:'💬 A retry button is proposed', caption:'If the team evaluates the change across teams, the decision note links to the opportunity and uses status: proposed.'},
-  {id:'meeting', piece:'🔗 The meeting note links the records', caption:'If retained, the meeting note links to the incident, the runbook, the opportunity, and the proposal.'},
-  {id:'knowledge', piece:'📚 The current architecture still applies', caption:'Update the architecture note once there is evidence that the change was implemented.'}
+  {
+    id: 'manual', icon: '📝', source: 'Pasted procedure',
+    request: 'Ingest these manual export recovery steps.',
+    excerpt: '“Rerun the failed export, then check the row count against the source.”',
+    piece: 'Save the verified steps as a runbook.',
+    path: 'Processes/Runbooks/exports/', note: 'retry-export.md',
+    caption: 'A procedure pasted into chat becomes a reusable runbook.'
+  },
+  {
+    id: 'github', icon: '📦', source: 'GitHub release',
+    request: 'Ingest release v2.4.0 from acme/exporter.',
+    excerpt: '“Version 2.4.0 adds CSV export and fixes timeout reporting.”',
+    piece: 'Record what shipped and link to the release.',
+    path: 'History/Records/', note: 'exporter-v2.4.0.md',
+    caption: 'The GitHub release skill retrieves the release notes and checks whether they were already imported.'
+  },
+  {
+    id: 'jira', icon: '🎫', source: 'Jira issue',
+    request: 'Ingest Jira issue EXPORT-123.',
+    excerpt: '“When a run times out, operators have to restart the export manually.”',
+    piece: 'Capture the reported problem and cite the issue.',
+    path: 'Opportunities/', note: 'manual-export-retries.md',
+    caption: 'The Jira skill retrieves the issue. The wiki records the problem and links back to Jira.'
+  },
+  {
+    id: 'sprint', icon: '🔁', source: 'Sprint retrospective',
+    request: 'Ingest the Sprint 12 retrospective.',
+    excerpt: '“We agreed to check the export queue every morning in the next sprint.”',
+    piece: 'Record the agreement and its sprint context.',
+    path: 'History/Meetings/', note: 'sprint-12-retro.md',
+    caption: 'A custom ingestion skill can filter retrospectives and extract agreements before saving them.'
+  }
 ];
 const byId = id => document.getElementById(id);
-for (const folder of folders) {
+for (const folder of steps) {
   const row = document.createElement('li');
   row.id = folder.id;
   const icon = document.createElement('span');
@@ -101,19 +118,22 @@ function animateTo(target) {
 function render(playMotion=false) {
   flight?.remove();
   const step = steps[current];
-  byId('packet').textContent = step?.piece ?? '▶ Select Play to start the demo.';
-  byId('caption').textContent = step?.caption ?? 'This is a fictional example. Files appear as you move through the steps.';
+  byId('request').textContent = step?.request ?? 'Ask your agent to ingest a source';
+  byId('input').textContent = step?.source ?? 'Source types';
+  byId('excerpt').textContent = step?.excerpt ?? 'Pasted notes · GitHub releases · Jira issues · Sprint retrospectives';
+  byId('packet').textContent = step?.piece ?? 'Select Play to see the examples.';
+  byId('caption').textContent = step?.caption ?? 'These fictional examples show four ways to save source material in the wiki.';
   byId('progress').textContent = `${current + 1} / ${steps.length}`;
-  for (const folder of folders) {
+  for (const folder of steps) {
     const row = byId(folder.id);
     const reached = steps.slice(0,current+1).some(item => item.id === folder.id);
     row.classList.toggle('active',step?.id === folder.id);
-    row.classList.toggle('saved',reached && Boolean(folder.note));
+    row.classList.toggle('saved',reached);
     row.querySelector('.note').textContent = reached
-      ? (folder.note ? '📄 ' + folder.note : 'Current architecture note retained')
+      ? '📄 ' + folder.note
       : '';
   }
-  if (playMotion && step?.id && step.id !== 'knowledge') animateTo(byId(step.id));
+  if (playMotion && step) animateTo(byId(step.id));
   byId('prev').disabled = current < 0;
   byId('next').disabled = current >= steps.length - 1;
   byId('play').textContent = playing ? '⏸ Pause' : current === steps.length - 1 ? '▶ Replay' : '▶ Play';

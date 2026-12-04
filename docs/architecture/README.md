@@ -14,11 +14,27 @@
 
 ## GitHub release ingestion
 
-The source skill retrieves release notes and hands them to the shared ingestion workflow for classification and storage.
+The source skill compares release fingerprints and planned note paths before handing work to the shared ingestion workflow.
 
-![GitHub release notes flow through the source skill, docs-ingestion, and the wiki MCP](github-release-ingestion.svg)
+![GitHub release imports use Markdown source manifests to skip repeats, flag changes, and resume partial writes](github-release-ingestion.svg)
 
 [Archify source](github-release-ingestion.json)
+
+## Ingestion preview
+
+Preview uses the shared ingestion plan with local wiki reads and reports the changes before any write.
+
+![Preview reports the shared ingestion plan while write mode can sync and apply it.](ingestion-preview.svg)
+
+[Archify source](ingestion-preview.json)
+
+## Jira Cloud export and ingestion
+
+The source skill produces a local JSON export or hands issue snapshots to the shared wiki planner.
+
+![Jira issues become normalized snapshots for JSON export, wiki preview, or Markdown writes.](jira-ingestion.svg)
+
+[Archify source](jira-ingestion.json)
 
 ## Setup diagnostics
 

@@ -52,7 +52,7 @@ With the [local MCP server](mcp/README.md) connected, try this with a real decis
 
 The Markdown files are the source of truth. Use the wiki for decisions, learning notes, and personal procedures. Browse the documentation yourself and let your agent retrieve context from the same folder in future sessions.
 
-![Animated demo showing how the ingestion skill organizes notes into folders](docs/ingesta-animada.gif)
+![Animated demo showing pasted notes, GitHub releases, Jira issues, and sprint retrospectives becoming wiki notes](docs/ingesta-animada.gif)
 
 From your local checkout, open [the interactive demo](docs/ingesta-animada.html) in a browser to follow each step.
 
@@ -63,6 +63,12 @@ From your local checkout, open [the interactive demo](docs/ingesta-animada.html)
 Open the wiki in any Markdown editor. The MCP server runs locally over stdio. The ingestion skill saves to the clone's `wiki/` folder by default. Choose a different local folder with `wiki_configure`.
 
 ![Folder and document tree for the wiki](docs/wiki-tree.svg)
+
+## Preview an ingestion
+
+Run `/docs-ingestion --dry-run <source>` or ask “Preview what ingesting this ticket would change in my wiki.” Attach the source or refer to material already in the conversation.
+
+The preview shows the resolved wiki path and the notes it would create, update, skip, or flag for review, along with any proposed edits to `index.md`. It uses the same classification and reconciliation steps as ingestion against the local wiki. It leaves wiki files untouched and skips automatic sync, even when `pull_on_open` is enabled. Ask to ingest when you’re ready to apply the plan.
 
 ## Ingest from an external source
 
@@ -75,6 +81,16 @@ npx skills add git@github.com:devmasx/docs-ingestion.git --skill ingest-github-r
 ```
 
 With a GitHub connection or authenticated GitHub CLI, ask “Ingest all releases from `owner/repo` using docs-ingestion.” This includes published prereleases by default. You can also ask for specific versions.
+
+For Jira Cloud, install [ingest-jira](.agents/skills/ingest-jira/SKILL.md) with the shared skill:
+
+```sh
+npx skills add https://github.com/devmasx/docs-ingestion --skill ingest-jira
+```
+
+Ask “Preview ingesting Jira issue https://example.atlassian.net/browse/TEAM-123” or pass a JQL selection. The same skill can export issue snapshots to local JSON. It uses an authorized Jira connector or Jira Cloud REST credentials configured in the environment.
+
+To create your own workflow for meetings, email, or another source, use [create-ingestion-skills](.agents/skills/create-ingestion-skills/SKILL.md). For example, ask it to read weekly meeting transcripts, filter to the last seven days, and extract approved decisions with timestamps before ingestion.
 
 ## Use the wiki with Obsidian
 
