@@ -72,6 +72,8 @@ The preview shows the resolved wiki path and the notes it would create, update, 
 
 ## Ingest from an external source
 
+![Jira, GitHub, Slack, meeting notes, and email feed a Markdown wiki and structured index for AI retrieval](docs/documentation-workflow.png)
+
 Source skills retrieve documents and pass them with their provenance to `docs-ingestion`. The shared skill classifies and reconciles the material, then saves Markdown notes through the docs-ingestion MCP.
 
 To import GitHub release notes, install the [GitHub releases skill](.agents/skills/ingest-github-releases/SKILL.md) alongside `docs-ingestion`:
