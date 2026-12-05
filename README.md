@@ -2,6 +2,10 @@
 
 **Your first persistent memory for AI agents.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
 
+## How it works
+
+Source records such as Jira tickets, GitHub pull requests, workflow logs, and PDF manuals can be ingested into a Markdown wiki with summaries and source references. The local search index helps agents retrieve relevant notes and provide answers backed by the original evidence.
+
 ## Set up docs-ingestion
 
 ### 1. Install the skill
