@@ -54,7 +54,7 @@ With the [local MCP server](mcp/README.md) connected, try this with a real decis
 
 The Markdown files are the source of truth. Use the wiki for decisions, learning notes, and personal procedures. Browse the documentation yourself and let your agent retrieve context from the same folder in future sessions.
 
-![Animated demo showing how to invoke /docs-ingestion with a Jira issue URL, a GitHub pull request URL, or a PDF attachment and save the result in the wiki](docs/ingesta-animada.gif)
+![Animated demo showing how to invoke /docs-ingestion with a Jira issue URL, a GitHub pull request URL, or a PDF attachment and save the result in the wiki](docs/docs-ingestion-demo.gif)
 
 From your local checkout, open [the interactive demo](docs/ingesta-animada.html) in a browser to follow each step.
 
