@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four sources, one Markdown wiki</title>
+<title>One skill, many sources</title>
 <style>
-:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--paper:#241932;--panel:#30223f;--border:#594264;--ink:#fff5ee;--soft:#dec8e5;--coral:#ffb19b;--mint:#c8edb8}
-*{box-sizing:border-box}body{margin:0;color:var(--ink)}main{background:var(--paper);border-radius:20px;padding:clamp(16px,4vw,36px);max-width:980px;margin:auto}
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;--paper:#111a22;--panel:#172530;--border:#3c586b;--ink:#e8f2fb;--soft:#b7cde0;--cyan:#99f0f3;--mint:#a7ebc7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper)}main{background:radial-gradient(circle,#35506280 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse at 60% 48%,#172b34,var(--paper) 76%);border-radius:20px;padding:clamp(16px,4vw,36px);max-width:980px;margin:auto}
 h1{font-size:clamp(1.7rem,5vw,3rem);margin:0;line-height:1.04;letter-spacing:-.04em}p{margin:.65rem 0;color:var(--soft)}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
-.command{display:block;margin:1.2rem 0;padding:.75rem 1rem;border:1px solid var(--border);border-radius:10px;background:#1a1025;color:var(--coral)}
+.command{display:block;margin:1.2rem 0;padding:.75rem 1rem;border:1px solid var(--border);border-radius:10px;background:#112833;color:var(--cyan)}
 .stage{display:grid;grid-template-columns:1fr minmax(0,1.3fr);gap:12px}.source,.destinations{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px;min-width:0}h2{font-size:.92rem;margin:0 0 .55rem}
-blockquote{margin:.7rem 0;color:var(--soft);border-left:2px solid var(--border);padding-left:.7rem;font-size:.88rem}.packet{border:1px solid var(--border);border-radius:9px;padding:.65rem;color:var(--coral);font-size:.87rem;min-height:4rem}
-ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55rem;border:1px solid transparent;border-radius:8px;display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:start;gap:.2rem;font-size:.82rem;transition:background .25s,border-color .25s}li.active{background:#55364b;border-color:var(--coral)}li.saved{color:var(--mint)}li .note{display:block;color:var(--soft);font-size:.72rem;overflow-wrap:anywhere}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}button{font:inherit;font-weight:650;font-size:.86rem;border:1px solid var(--border);border-radius:9px;padding:.45rem .7rem;background:var(--panel);color:var(--ink);cursor:pointer}button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button:disabled{opacity:.45;cursor:default}#play{background:var(--coral);color:#28172b;border-color:transparent}.progress{color:var(--soft);font-size:.8rem;margin-left:auto}.caption{font-size:.9rem;min-height:3em;margin-bottom:0}
-#flight{position:fixed;left:0;top:0;z-index:5;pointer-events:none;background:var(--coral);color:#28172b;border-radius:20px;padding:.25rem .55rem;box-shadow:0 4px 14px #12091a88;font-size:.9rem}
+blockquote{margin:.7rem 0;color:var(--soft);border-left:2px solid var(--border);padding-left:.7rem;font-size:.88rem}.packet{border:1px solid var(--border);border-radius:9px;padding:.65rem;color:var(--cyan);font-size:.87rem;min-height:4rem}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55rem;border:1px solid transparent;border-radius:8px;display:grid;grid-template-columns:1.6rem minmax(0,1fr);align-items:start;gap:.2rem;font-size:.82rem;transition:background .25s,border-color .25s}li.active{background:#172c28;border-color:#65bd96}li.saved{color:var(--mint)}li .note{display:block;color:var(--soft);font-size:.72rem;min-height:1.5em;overflow-wrap:anywhere}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}button{font:inherit;font-weight:650;font-size:.86rem;border:1px solid var(--border);border-radius:9px;padding:.45rem .7rem;background:var(--panel);color:var(--ink);cursor:pointer}button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}button:disabled{opacity:.45;cursor:default}#play{background:var(--cyan);color:#112833;border-color:transparent}.progress{color:var(--soft);font-size:.8rem;margin-left:auto}.caption{font-size:.9rem;min-height:3em;margin-bottom:0}
+#flight{position:fixed;left:0;top:0;z-index:5;pointer-events:none;background:var(--cyan);color:#112833;border-radius:20px;padding:.25rem .55rem;box-shadow:0 4px 14px #111a2288;font-size:.9rem}
 @media(max-width:540px){.stage{grid-template-columns:1fr}blockquote{margin:.35rem 0}.packet{min-height:0}.caption{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<h1>Four sources, one Markdown wiki</h1>
-<p>Save notes you paste, GitHub releases, Jira issues, and sprint retrospectives in the same wiki.</p>
-<div class="command" id="request">Ask your agent to ingest a source</div>
+<h1>One skill, many sources</h1>
+<p>Run the skill in your coding agent or chat. Paste a source URL or attach a PDF.</p>
+<code class="command" id="request">/docs-ingestion &lt;source&gt;</code>
 <div class="stage">
   <section class="source" aria-labelledby="input">
     <h2 id="input">Source types</h2>
-    <blockquote id="excerpt">Pasted notes · GitHub releases · Jira issues · Sprint retrospectives</blockquote>
+    <blockquote id="excerpt">Jira URLs · GitHub PR URLs · PDF attachments · Pasted notes</blockquote>
     <div class="packet" id="packet">Select Play to see the examples.</div>
   </section>
   <section class="destinations" aria-labelledby="tree">
@@ -46,8 +46,32 @@ ul{list-style:none;padding:0;margin:0;display:grid;gap:5px}li{padding:.32rem .55
 <script>
 const steps = [
   {
+    id: 'jira', icon: '🎫', source: 'Jira issue',
+    request: '/docs-ingestion https://example.atlassian.net/browse/EXPORT-123',
+    excerpt: '“When a run times out, operators have to restart the export manually.”',
+    piece: 'Capture the reported problem and cite the issue.',
+    path: 'Opportunities/', note: 'manual-export-retries.md',
+    caption: 'The Jira skill retrieves the issue. The wiki records the problem and links back to Jira.'
+  },
+  {
+    id: 'pr', icon: '🔀', source: 'GitHub pull request',
+    request: '/docs-ingestion https://github.com/acme/exporter/pull/42',
+    excerpt: '“Merged: CSV exports now retry transient network failures.”',
+    piece: 'Record what changed and cite the pull request.',
+    path: 'History/Records/', note: 'csv-export-retries.md',
+    caption: 'With access to the repository, the agent reads the PR and uses it as the source for the note.'
+  },
+  {
+    id: 'pdf', icon: '📄', source: 'PDF attachment',
+    request: '/docs-ingestion [attached: export-manual.pdf]',
+    excerpt: '“Page 12: Verify the output row count after every export.”',
+    piece: 'Save the verification steps with the manual and page reference.',
+    path: 'Processes/Runbooks/exports/', note: 'verify-export.md',
+    caption: 'Attach the PDF in your client so the agent can read the file and cite the relevant page.'
+  },
+  {
     id: 'manual', icon: '📝', source: 'Pasted procedure',
-    request: 'Ingest these manual export recovery steps.',
+    request: '/docs-ingestion Rerun the failed export and check the row count.',
     excerpt: '“Rerun the failed export, then check the row count against the source.”',
     piece: 'Save the verified steps as a runbook.',
     path: 'Processes/Runbooks/exports/', note: 'retry-export.md',
@@ -55,23 +79,15 @@ const steps = [
   },
   {
     id: 'github', icon: '📦', source: 'GitHub release',
-    request: 'Ingest release v2.4.0 from acme/exporter.',
+    request: '/docs-ingestion Ingest release v2.4.0 from acme/exporter.',
     excerpt: '“Version 2.4.0 adds CSV export and fixes timeout reporting.”',
     piece: 'Record what shipped and link to the release.',
     path: 'History/Records/', note: 'exporter-v2.4.0.md',
     caption: 'The GitHub release skill retrieves the release notes and checks whether they were already imported.'
   },
   {
-    id: 'jira', icon: '🎫', source: 'Jira issue',
-    request: 'Ingest Jira issue EXPORT-123.',
-    excerpt: '“When a run times out, operators have to restart the export manually.”',
-    piece: 'Capture the reported problem and cite the issue.',
-    path: 'Opportunities/', note: 'manual-export-retries.md',
-    caption: 'The Jira skill retrieves the issue. The wiki records the problem and links back to Jira.'
-  },
-  {
     id: 'sprint', icon: '🔁', source: 'Sprint retrospective',
-    request: 'Ingest the Sprint 12 retrospective.',
+    request: '/docs-ingestion Ingest the Sprint 12 retrospective.',
     excerpt: '“We agreed to check the export queue every morning in the next sprint.”',
     piece: 'Record the agreement and its sprint context.',
     path: 'History/Meetings/', note: 'sprint-12-retro.md',
@@ -118,11 +134,11 @@ function animateTo(target) {
 function render(playMotion=false) {
   flight?.remove();
   const step = steps[current];
-  byId('request').textContent = step?.request ?? 'Ask your agent to ingest a source';
+  byId('request').textContent = step?.request ?? '/docs-ingestion <source>';
   byId('input').textContent = step?.source ?? 'Source types';
-  byId('excerpt').textContent = step?.excerpt ?? 'Pasted notes · GitHub releases · Jira issues · Sprint retrospectives';
+  byId('excerpt').textContent = step?.excerpt ?? 'Jira URLs · GitHub PR URLs · PDF attachments · Pasted notes';
   byId('packet').textContent = step?.piece ?? 'Select Play to see the examples.';
-  byId('caption').textContent = step?.caption ?? 'These fictional examples show four ways to save source material in the wiki.';
+  byId('caption').textContent = step?.caption ?? 'With slash commands, enter /docs-ingestion and supply the source. In other clients, ask the agent to use the skill.';
   byId('progress').textContent = `${current + 1} / ${steps.length}`;
   for (const folder of steps) {
     const row = byId(folder.id);
