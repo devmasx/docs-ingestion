@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From scattered records to answers backed by sources</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #111a22; }
+  main {
+    position: relative; width: 1440px; height: 760px; isolation: isolate;
+    color: #e8f2fb; font-family: system-ui, sans-serif;
+    background:
+      radial-gradient(circle, #35506280 1px, transparent 1px) 0 0 / 24px 24px,
+      radial-gradient(ellipse at 60% 48%, #172b34, #111a22 76%);
+  }
+  h1 { position: absolute; top: 67px; left: 80px; margin: 0; font-size: 44px; letter-spacing: -1.5px; }
+  h2, p { margin: 0; }
+  .eyebrow {
+    color: #a1bcd0; font: 700 14px ui-monospace, monospace;
+    letter-spacing: 1.8px; text-transform: uppercase;
+  }
+  .sources { position: absolute; top: 166px; left: 80px; width: 290px; }
+  .sources h2 { margin-bottom: 15px; }
+  .card {
+    display: flex; align-items: center; gap: 14px; padding: 16px 19px;
+    background: #172530; border: 1px solid #3c586b; border-radius: 12px;
+  }
+  .sources .card { height: 76px; margin-bottom: 12px; }
+  .card strong { display: block; font-size: 20px; line-height: 1.2; }
+  .card p, .flow-label {
+    color: #b7cde0; font: 14px ui-monospace, monospace;
+  }
+  .card p { margin-top: 5px; }
+  .icon { width: 27px; height: 27px; flex: none; }
+  .core {
+    position: absolute; top: 212px; left: 460px; width: 568px; height: 216px;
+    border: 2px solid #4bbac4; border-radius: 18px; background: #112833;
+  }
+  .core h2 { position: absolute; top: 17px; left: 23px; color: #8debf1; font-size: 24px; }
+  .core .card strong { font-size: 19px; }
+  .core .card { position: absolute; top: 64px; width: 228px; height: 113px; }
+  .wiki { left: 24px; color: #99f0f3; border-color: #4bbac4; }
+  .index { right: 24px; color: #a7ebc7; border-color: #65bd96; background: #172c28; }
+  .answer {
+    position: absolute; top: 278px; left: 1110px; width: 250px; height: 113px;
+    color: #ffcfad; background: #2e2521; border-color: #c38a65;
+  }
+  .export {
+    position: absolute; top: 522px; left: 486px; width: 710px;
+    padding: 20px; border: 1px solid #3c586b; border-radius: 14px; background: #14232e;
+  }
+  .export h2 { margin-bottom: 15px; }
+  .targets { display: flex; gap: 9px; }
+  .target {
+    display: flex; flex: 1; align-items: center; justify-content: center; gap: 9px;
+    padding: 11px 8px; white-space: nowrap; border: 1px solid #3c586b;
+    border-radius: 8px; background: #192b38; font-weight: 650;
+  }
+  .target .icon { width: 23px; height: 23px; }
+  .custom { color: #b6edf3; border-color: #4a8292; text-decoration: none; }
+  .custom strong { font-size: 17px; }
+  .custom:hover, .custom:focus-visible { text-decoration: underline; }
+  .targets .custom { flex: 1.65; }
+  .arrows { position: absolute; inset: 0; pointer-events: none; }
+  .flow-label { position: absolute; font-size: 12px; }
+  .ingest-label { top: 304px; left: 391px; }
+  .mcp-label { top: 304px; left: 1041px; }
+  .export-label { top: 465px; left: 615px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Jira, GitHub, GitHub Actions and Notion paths from Simple Icons 16.28.0. -->
+  <symbol id="jira" viewBox="0 0 24 24"><path fill="#579dff" d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="#f1f5fa" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="actions" viewBox="0 0 24 24"><path fill="#74d2a4" d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></symbol>
+  <symbol id="notion" viewBox="0 0 24 24"><path fill="#f1f5fa" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></symbol>
+  <symbol id="drive" viewBox="0 0 24 24">
+    <path fill="#34a853" d="M1 17 8.5 4h6L7 17l-3 5z"/>
+    <path fill="#fbbc04" d="M8.5 4h6L23 17h-6z"/>
+    <path fill="#4285f4" d="M7 17h16l-3 5H4z"/>
+  </symbol>
+  <symbol id="pdf" viewBox="0 0 24 24">
+    <rect x="1" y="1" width="22" height="22" rx="4" fill="none" stroke="#ffb38b"/>
+    <text x="12" y="15" text-anchor="middle" fill="#ffb38b" font-size="8" font-family="monospace" font-weight="700">PDF</text>
+  </symbol>
+  <symbol id="wiki" viewBox="0 0 24 24">
+    <path d="M5 3h10l4 4v14H5Z M15 3v5h4 M8 12h8 M8 16h8" fill="none" stroke="#99f0f3" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="index" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="5.5" rx="8" ry="3" fill="none" stroke="#a7ebc7" stroke-width="1.6"/>
+    <path d="M4 5.5v13c0 4 16 4 16 0v-13 M4 12c0 4 16 4 16 0" fill="none" stroke="#a7ebc7" stroke-width="1.6"/>
+  </symbol>
+  <symbol id="answer" viewBox="0 0 24 24">
+    <path d="M3 4h18v13H11l-5 4v-4H3z M7 9h10 M7 13h7" fill="none" stroke="#ffcfad" stroke-width="1.6" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="custom" viewBox="0 0 24 24">
+    <path d="M8 6H5a2 2 0 0 0-2 2v3h3a2 2 0 1 1 0 4H3v4a2 2 0 0 0 2 2h4v-3a2 2 0 1 1 4 0v3h5a2 2 0 0 0 2-2v-4h-3a2 2 0 1 1 0-4h3V8a2 2 0 0 0-2-2h-4V5a3 3 0 0 0-6 0z" fill="none" stroke="#b6edf3" stroke-width="1.5" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+<main>
+  <h1>From scattered records to answers backed by sources</h1>
+  <section class="sources" aria-labelledby="sources">
+    <h2 class="eyebrow" id="sources">Source records</h2>
+    <div class="card"><svg class="icon" aria-hidden="true"><use href="#jira"/></svg><div><strong>Jira</strong><p>Tickets and decisions</p></div></div>
+    <div class="card"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><div><strong>GitHub</strong><p>PRs and review comments</p></div></div>
+    <div class="card"><svg class="icon" aria-hidden="true"><use href="#actions"/></svg><div><strong>GitHub Actions</strong><p>CI logs and failures</p></div></div>
+    <div class="card"><svg class="icon" aria-hidden="true"><use href="#pdf"/></svg><div><strong>PDF manuals</strong><p>Pages and tables</p></div></div>
+    <a class="card custom" href="../.agents/skills/create-ingestion-skills/SKILL.md"><svg class="icon" aria-hidden="true"><use href="#custom"/></svg><div><strong>Create your own ingestion</strong><p>Custom source skill</p></div></a>
+  </section>
+  <section class="core" aria-labelledby="core">
+    <h2 id="core">docs-ingestion</h2>
+    <div class="card wiki"><svg class="icon" aria-hidden="true"><use href="#wiki"/></svg><div><strong>Markdown wiki</strong><p>Notes and sources</p></div></div>
+    <div class="card index"><svg class="icon" aria-hidden="true"><use href="#index"/></svg><div><strong>Structured index</strong><p>Local SQLite FTS5</p></div></div>
+  </section>
+  <div class="card answer">
+    <svg class="icon" aria-hidden="true"><use href="#answer"/></svg>
+    <div><strong>Agent answer</strong><p>Any MCP-compatible agent</p></div>
+  </div>
+  <section class="export" aria-labelledby="export">
+    <h2 class="eyebrow" id="export">Export destinations</h2>
+    <div class="targets">
+      <div class="target"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</div>
+      <div class="target"><svg class="icon" aria-hidden="true"><use href="#drive"/></svg>Google Drive</div>
+      <div class="target"><svg class="icon" aria-hidden="true"><use href="#notion"/></svg>Notion</div>
+      <a class="target custom" href="../.agents/skills/wiki-sync/references/sync-contract.md"><svg class="icon" aria-hidden="true"><use href="#custom"/></svg>Create your own export</a>
+    </div>
+  </section>
+  <svg class="arrows" viewBox="0 0 1440 760" aria-hidden="true">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="m1 1 6 3-6 3" fill="none" stroke="#8ab6ca" stroke-width="1.4"/>
+      </marker>
+    </defs>
+    <g fill="none" stroke="#8ab6ca" stroke-width="1.6">
+      <path d="M370 235 C414 235 406 334 453 334 M370 323 C413 323 414 334 453 334 M370 411 C411 411 409 334 453 334 M370 499 C418 499 404 334 453 334 M370 587 C430 587 409 334 453 334"/>
+      <g marker-end="url(#arrow)">
+        <path d="M453 334 H479"/>
+        <path d="M714 334 H770"/>
+        <path d="M1003 334 H1104"/>
+        <path d="M599 390 V515"/>
+      </g>
+    </g>
+  </svg>
+  <span class="flow-label ingest-label">Ingest</span>
+  <span class="flow-label mcp-label">MCP</span>
+  <span class="flow-label export-label">Export Markdown</span>
+</main>
+</body>
+</html>

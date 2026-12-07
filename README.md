@@ -2,7 +2,7 @@
 
 **Your first persistent memory for AI agents.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
 
-![Jira, GitHub, Slack, meeting notes, and email feed a Markdown wiki and structured index for AI retrieval](docs/documentation-workflow.png)
+![docs-ingestion turns records from built-in or custom sources into a Markdown wiki and a local structured index. Any compatible AI agent can retrieve context via MCP. Export Markdown to GitHub, Google Drive, Notion, or a custom destination.](docs/documentation-workflow.png)
 
 ## Set up docs-ingestion
 
