@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run the MCP and choose a vault</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, sans-serif; }
+  main {
+    max-width: 1200px; margin: auto; padding: 32px;
+    color: #e8f2fb;
+    background:
+      radial-gradient(circle, #35506280 1px, transparent 1px) 0 0 / 24px 24px,
+      radial-gradient(ellipse at 60% 48%, #172b34, #111a22 76%);
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(24px, 4vw, 36px); letter-spacing: -.025em; }
+  h2 { font-size: 19px; margin-bottom: 12px; }
+  h3 { font-size: 17px; }
+  p { color: #b7cde0; font-size: 15px; margin-top: 5px; }
+  code { color: #99f0f3; font: .9em ui-monospace, monospace; overflow-wrap: anywhere; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 22px; }
+  section { min-width: 0; padding: 19px; background: #172530; border: 1px solid #3c586b; border-radius: 12px; }
+  .card { padding: 11px 13px; border: 1px solid #3c586b; border-radius: 8px; background: #14232e; }
+  .card + .card { margin-top: 9px; }
+  .local { background: #112833; border-color: #4bbac4; }
+  .local h3 { color: #99f0f3; }
+  .remote h3 { color: #ffcfad; }
+  ol { padding: 0; margin: 0; list-style: none; counter-reset: priority; }
+  li { counter-increment: priority; display: grid; grid-template-columns: 23px minmax(0, 1fr); gap: 9px; }
+  li::before {
+    content: counter(priority); border-radius: 50%; text-align: center;
+    background: #172c28; color: #a7ebc7; font: 700 13px/23px ui-monospace, monospace;
+    height: 23px;
+  }
+  @media (max-width: 720px) {
+    main { padding: 18px; }
+    .columns { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Run the MCP and choose a vault</h1>
+  <div class="columns">
+    <section aria-labelledby="run">
+      <h2 id="run">Where the MCP runs</h2>
+      <div class="card local">
+        <h3>Quick start on your computer</h3>
+        <p>AI client → <code>stdio</code> → docs-ingestion MCP</p>
+        <p>The client starts the process locally. Keep Markdown in any folder the process can access.</p>
+      </div>
+      <div class="card remote">
+        <h3>Optional server deployment</h3>
+        <p>AI client → <code>Streamable HTTP</code> → gateway → MCP</p>
+        <p>A separate gateway bridges HTTP to stdio. The MCP and its vault folders live on the server.</p>
+      </div>
+      <div class="card">
+        <h3>One vault per company</h3>
+        <p><code>my_company/repo_1</code> → <code>my_company/.wiki/</code></p>
+        <p><code>company_2/repo_1/src</code> → <code>company_2/.wiki/</code></p>
+      </div>
+    </section>
+    <section aria-labelledby="vault">
+      <h2 id="vault">How the MCP selects one of your vaults</h2>
+      <ol>
+        <li class="card"><div>
+          <h3>Use a saved profile</h3>
+          <p>Save a folder with <code>/docs-ingestion save work /path/to/wiki</code>, then select it with <code>/docs-ingestion use work</code>.</p>
+        </div></li>
+        <li class="card"><div>
+          <h3>Discover the project vault</h3>
+          <p><code>/docs-ingestion auto</code> starts at the agent’s working directory and walks up to the nearest <code>.wiki/</code> or <code>.wiki.json</code>.</p>
+        </div></li>
+        <li class="card"><div>
+          <h3>Fall back to the default folder</h3>
+          <p>Set any accessible folder with <code>wiki_configure</code>. The initial default is <code>wiki/</code> in the checkout.</p>
+        </div></li>
+      </ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>

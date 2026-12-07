@@ -21,7 +21,9 @@ test('one MCP routes searches, sync settings and writes to the selected wiki', a
   const wikiA = join(projectA, '.wiki');
   const projectB = join(temp, 'company-b');
   const wikiB = join(projectB, 'docs');
-  for (const dir of [mcp, personal, wikiA, wikiB]) await mkdir(dir, { recursive: true });
+  const repoA = join(projectA, 'repo_1');
+  const repoB = join(projectB, 'repo_1', 'src');
+  for (const dir of [mcp, personal, wikiA, wikiB, repoA, repoB]) await mkdir(dir, { recursive: true });
   for (const file of ['package.json', 'server.js', 'filesystem.js', 'search-index.js', 'storage.js', 'sync-config.js']) {
     await copyFile(new URL(file, import.meta.url), join(mcp, file));
   }
@@ -46,8 +48,8 @@ test('one MCP routes searches, sync settings and writes to the selected wiki', a
     if (!isError) return JSON.parse(result.content[0].text);
   }
 
-  const contextA = { cwd: projectA };
-  const contextB = { cwd: projectB };
+  const contextA = { cwd: repoA };
+  const contextB = { cwd: repoB };
   assert.deepEqual(await call('wiki_sync_config', {}), { root: personal, sync: null });
   assert.deepEqual(await call('wiki_sync_config', contextA), {
     root: wikiA,
