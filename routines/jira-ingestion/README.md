@@ -4,8 +4,7 @@ Ingest the issues in a sprint when it closes, and ingest individual issues
 when they transition into a terminal workflow state. A Jira MCP is required.
 It needs read access to the selected Jira site and projects, board and
 sprint data for the configured boards, full issues, and status history.
-Load the [docs-ingestion skill](../../.agents/skills/docs-ingestion/SKILL.md)
-and give the routine access to your wiki folder or GitHub repository. The scheduled
+The docs-ingestion MCP needs access to the destination wiki. The scheduled
 agent also needs Node.js 22.13 or later to run the Jira skill’s export helper.
 
 Copy [config.example.json](config.example.json) and set your Jira site,
