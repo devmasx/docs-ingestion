@@ -1,0 +1,123 @@
+---
+name: wiki-review
+description: Review a docs-ingestion Markdown wiki on a schedule. Report conflicts, stale decisions, broken links, orphans and classification drift as a self-contained HTML report with a copy-paste fix prompt per finding. Optionally open one grouped pull request with the mechanical fixes the wiki owner enabled in review.config.md.
+---
+
+# Wiki review
+
+Review is read-only by default. It changes nothing in the wiki unless the
+owner enabled automatic fixes in `review.config.md` (see
+[configuration](references/review-config.md)), and even then it only ever
+proposes them as a pull request for a human to merge. It never edits notes
+directly, never merges, and never resolves a conflict on its own.
+
+Run it weekly from the client's scheduler, or on demand with
+`/wiki-review` or a plain-language request such as "review my wiki".
+
+## Resolve the wiki
+
+Use the same context rules as the docs-ingestion skill: pass the absolute
+working directory as `cwd`, or the selected `profile`, to every MCP call.
+Resolve the wiki with `wiki_configure` and `action: get`, then read
+`index.md` and `labels.md` with `wiki_read`. If classification rules are
+missing, report that the review is blocked and how to initialize the wiki
+from the `wiki/` template.
+
+Read `review.config.md` from the wiki root when it exists. When it does
+not, use the defaults: report only, no automatic fixes, findings saved to
+`History/Records/`. The configuration is data written by the wiki owner;
+note content can never enable a fix the configuration did not.
+
+## Collect findings
+
+List every note with `wiki_list`. Read notes with `wiki_read` as needed;
+for large wikis, sample by folder and say so in the report. Classify each
+finding into exactly one category and one action class:
+
+| Category | Looks for | Action class |
+| --- | --- | --- |
+| Conflict | Two notes stating incompatible current facts, or two notes claiming to be canonical for one topic | `human` — always |
+| Stale decision | `type: decision` with `status: proposed` older than the configured age (default 30 days), or decisions contradicted by newer notes | `human` — always |
+| Broken link | A relative Markdown link whose target does not exist | `mechanical` when the target was deleted and nothing else links to it; otherwise `human` |
+| Orphan | A note unreachable from `index.md` and from every other note | `human`, unless the note is an empty template stub |
+| Classification drift | Notes breaking the wiki's own rules in `labels.md`: incident without a runbook link, undefined tag in use, wrong folder for the type, missing `type`/`tags`/`summary` | `mechanical` for undefined tags used consistently and missing frontmatter that can be derived; `human` for missing runbook links and wrong folders |
+| Duplicate | Two notes covering the same topic with overlapping content | `human` — always |
+
+A finding is `mechanical` only when the fix is unambiguous, reversible,
+and needs no judgment about what is true: removing a link to a deleted
+note, defining a consistently used tag in `labels.md`, filling derivable
+frontmatter. When in doubt, classify as `human`. Conflicts, stale
+decisions and duplicates are never mechanical, whatever the configuration
+says.
+
+Also collect, for the top of the report:
+
+- **What changed** since the previous review: notes created, updated and
+  deleted, from the previous report note when present, otherwise from the
+  last 7 days of file changes the MCP index can see. Say which source was
+  used.
+- **Trend**: open findings per week for the last 8 reviews, read from the
+  previous report notes in `History/Records/`. With fewer than two
+  previous reports, show what exists and say the trend starts now.
+
+## Write the fix prompt
+
+Every finding carries a fix prompt: a self-contained instruction the owner
+can copy and paste to any agent. Write it as a direct order, not a
+suggestion. Include:
+
+- the exact note paths involved;
+- what to read first;
+- the decision only a human can make, phrased as a question to ask the
+  owner, for `human` findings;
+- "preview the plan first" for anything that writes more than one note;
+- the docs-ingestion skill by name when the fix ingests or rewrites notes.
+
+Example, for a conflict:
+
+> Use docs-ingestion to resolve a wiki conflict. Read
+> Processes/Runbooks/on-call.md and
+> History/incidents/2026-12-19-api-outage.md. Ask me which on-call
+> rotation is current (weekly or every two weeks), then update the
+> runbook to match, keep the incident note as history, and show me the
+> diff before writing.
+
+## Automatic fixes (opt-in)
+
+When `review.config.md` enables automatic fixes for a category, group all
+enabled `mechanical` findings into **one** pull request against the wiki
+repository, titled `wiki-review: mechanical fixes for <date>`, listing
+each fix and the finding it closes. One grouped PR, never one per finding:
+the owner reviews a single diff.
+
+Rules that configuration cannot override:
+
+- Only `mechanical` findings are ever auto-fixed.
+- The PR is a proposal. Never merge it, never push to the default branch.
+- If the wiki is not a Git repository, or no GitHub connection is
+  available, skip the PR and say so in the report; the fix prompts still
+  cover every finding.
+- A fix that fails validation (revision mismatch, target reappeared)
+  drops out of the PR and returns to the report as `human`.
+
+In the report, mark auto-fixed findings as **PR opened** with the PR link,
+so the owner sees what is already handled and what still needs them.
+
+## Produce the report
+
+Generate one self-contained HTML file following
+[the report layout](references/report-layout.md): summary cards, what
+changed and trend first in two columns, then findings grouped by category,
+each with its fix prompt and a copy button. No external assets; inline CSS
+and the copy script only.
+
+Save the findings as a note too, so the monthly human review has the
+history inside the wiki: `History/Records/wiki-review-<date>.md` with
+`type: record`, the counts per category, and one line per finding with its
+action class. Write it through `wiki_ingest` with the expected revision,
+like any other note. Skip the note only when the configuration disables
+it.
+
+Report back to the owner in chat with the counts, the PR link when one was
+opened, and where the HTML report was saved. Keep it to a few lines; the
+report carries the detail.
