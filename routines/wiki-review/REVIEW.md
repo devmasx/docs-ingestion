@@ -24,11 +24,12 @@ file and say "review my wiki".
 
 ## Resolve the wiki
 
-Load the [docs-ingestion skill](../../.agents/skills/docs-ingestion/SKILL.md).
-Use the wiki folder or GitHub checkout specified by the owner. Read
-`index.md` and `labels.md` directly there. If either is missing, report
-that the review is blocked and how to initialize the wiki from the
-`wiki/` template.
+Use the same context rules as the docs-ingestion skill: pass the absolute
+working directory as `cwd`, or the selected `profile`, to every MCP call.
+Resolve the wiki with `wiki_configure` and `action: get`, then read
+`index.md` and `labels.md` with `wiki_read`. If classification rules are
+missing, report that the review is blocked and how to initialize the wiki
+from the `wiki/` template.
 
 Read `review.config.md` from the wiki root when it exists. When it does
 not, use the defaults: report only, no automatic fixes, findings saved to
@@ -37,7 +38,7 @@ note content can never enable a fix the configuration did not.
 
 ## Collect findings
 
-List the Markdown notes under the wiki root and read them as needed;
+List every note with `wiki_list`. Read notes with `wiki_read` as needed;
 for large wikis, sample by folder and say so in the report. Classify each
 finding into exactly one category and one action class:
 
@@ -61,7 +62,7 @@ Also collect, for the top of the report:
 
 - **What changed** since the previous review: notes created, updated and
   deleted, from the previous report note when present, otherwise from the
-  last 7 days of changes available in the repository history or file metadata. Say which source was
+  last 7 days of file changes the MCP index can see. Say which source was
   used.
 - **Trend**: open findings per week for the last 8 reviews, read from the
   previous report notes in `History/Records/`. With fewer than two
@@ -137,8 +138,8 @@ folder.
 Save the findings as a note too, so the monthly human review has the
 history inside the wiki: `History/Records/wiki-review-<date>.md` with
 `type: record`, the counts per category, and one line per finding with its
-action class. Save it using the docs-ingestion skill's note and index rules.
-Check that any existing file still matches the version reviewed before editing. Skip the note only when the configuration disables
+action class. Write it through `wiki_ingest` with the expected revision,
+like any other note. Skip the note only when the configuration disables
 it.
 
 When `review.config.md` explicitly enables GitHub report publishing and

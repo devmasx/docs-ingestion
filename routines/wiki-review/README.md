@@ -20,8 +20,8 @@ in a browser to see the real thing, copy buttons included.*
 ## Required connections
 
 Schedule this routine yourself using the prompt below. It lives outside the
-plugin. Load the [docs-ingestion skill](../../.agents/skills/docs-ingestion/SKILL.md)
-and give the routine access to save reports in your wiki folder or GitHub repository.
+plugin. Give the scheduled agent access to the docs-ingestion MCP and
+writable wiki files so it can save the Markdown note and the HTML report.
 
 Connect the **GitHub MCP** with repository contents write access to publish
 reports to GitHub. Set `Publish reports to GitHub` in
@@ -93,13 +93,36 @@ and paste:
 
 ```text
 Run the wiki-review routine. Read routines/wiki-review/REVIEW.md in the
-docs-ingestion checkout and follow it exactly: review my
-wiki at /path/to/wiki, save the HTML report and report note where REVIEW.md says, apply
+docs-ingestion checkout and follow it exactly: review my configured
+wiki, save the HTML report and report note where REVIEW.md says, apply
 my review.config.md automation mode, and send me the summary counts and
 the report path when you finish.
 ```
 
-Choose a scheduler from the [provider table](../PROVIDERS.md).
+Pick a scheduler that gives the agent access to the wiki and the MCP
+connections listed above. A local scheduler can use a wiki on your computer.
+A cloud scheduler can use a checkout of the wiki repository.
+
+- **Claude Code** — a Desktop scheduled task for a local wiki, or a Cloud
+  scheduled task (formerly Routines) when the cloud environment can
+  reach the wiki repository. Weekly, e.g. Monday 09:00.
+- **ChatGPT / Codex** — a ChatGPT scheduled task, or a Codex automation
+  in the project environment, with the same prompt and cadence.
+- **Gemini** — a Scheduled Action, or `/automation` in Antigravity,
+  where the available tools can reach the wiki.
+- **Cron + headless agent** — no vendor scheduler needed. On the machine
+  that holds the wiki:
+
+  ```cron
+  # Mondays at 09:00 — adapt the agent command to your CLI
+  0 9 * * 1  cd /path/to/docs-ingestion && claude -p "Run the wiki-review routine. Read routines/wiki-review/REVIEW.md and follow it exactly." >> ~/wiki-review.log 2>&1
+  ```
+
+Weekly is the sweet spot: frequent enough that conflicts surface while
+people still remember the context, rare enough that the report stays
+worth opening. The report notes accumulate in `History/Records/`, which
+makes the monthly human review a matter of reading four reports instead
+of the whole wiki.
 
 ## Files in this module
 
