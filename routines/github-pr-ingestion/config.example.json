@@ -1,0 +1,9 @@
+{
+  "wiki": { "profile": "engineering" },
+  "mode": "preview",
+  "startAt": "2026-12-01T00:00:00Z",
+  "statePath": "/path/to/routine-state/github-prs.json",
+  "repositories": [
+    { "repository": "example/service", "baseBranches": ["main"] }
+  ]
+}

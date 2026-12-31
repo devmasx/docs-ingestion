@@ -1,41 +1,24 @@
-# Routines
+# Configurable routines
 
-A **skill** helps an agent while you are talking to it. A **routine** works
-when you are not there.
+Routines are prompts and configuration examples that you give to a scheduler.
+They live in this repository outside the plugin. Installing the plugin does
+not install, enable, or schedule any routine.
 
-That difference is the whole point of this folder. Skills in
-`.agents/skills/` are installed into a client and invoked on demand:
-ingest this ticket, search my wiki, sync my notes. Routines are the
-opposite shape: a self-contained module with its own README and agent
-instructions, designed to be handed to a scheduler — a Claude Code
-scheduled task, a ChatGPT scheduled task or Codex automation, a Gemini
-scheduled action, or a plain cron job running a headless agent — and then
-forgotten. The routine wakes up on its cadence, does its job, leaves a
-report, and goes back to sleep.
-
-Nothing here needs to be installed as a skill. Each routine is just
-Markdown instructions plus references, so any agent that can read files
-and reach your wiki can run it, whichever vendor's scheduler you use.
-That is a design priority, not an accident: **open source, no server,
-no account — just an AI agent you already use** and the local MCP server
-from this repository.
-
-## Available routines
-
-| Routine | Cadence | What it does |
+| Routine | When it runs | Connections |
 | --- | --- | --- |
-| [wiki-review](wiki-review/README.md) | Weekly | Reviews the wiki for conflicts, stale decisions, broken links, orphans and classification drift. Leaves an HTML report with a copy-paste fix prompt per finding, and can auto-fix the mechanical findings as one grouped pull request — merged by you, or automatically if you enable full automation. |
+| [Wiki review](wiki-review/README.md) | Weekly, or on your own schedule | docs-ingestion MCP and writable wiki files. GitHub MCP with write access if you publish reports or open fix PRs in GitHub. |
+| [GitHub PR ingestion](github-pr-ingestion/README.md) | Polls for merged pull requests | GitHub MCP with read access to the selected repositories and PR details, plus docs-ingestion MCP with write access to the wiki. |
+| [Jira ingestion](jira-ingestion/README.md) | Polls for closed sprints and transitions into configured terminal states | Jira MCP with access to boards, sprints, issues, and status history, plus docs-ingestion MCP with write access to the wiki. |
+| [GitHub production deployment ingestion](github-production-deployments/README.md) | Polls for successful production deployments from GitHub Actions | GitHub MCP with access to Actions and deployment evidence in the selected repositories, plus docs-ingestion MCP with write access to the wiki. |
 
-## The pattern
-
-Every routine follows the same contract, so adding the next one is easy:
-
-1. **Its own folder and README**, explaining for humans what it does, why
-   it runs on a schedule, and how to set it up in each scheduler.
-2. **Agent instructions** in one file the scheduled prompt points at.
-3. **Read-only by default.** A routine that changes things does so only
-   when the owner opted in, in a plain-language config file, and its
-   changes travel through a pull request so there is always an audit
-   trail and a revert button.
-4. **A report every run**, even a clean one, so silence never means "the
-   routine stopped running".
+1. Pick a routine and copy its example configuration. Set the sources,
+   destination wiki, and any filters or publishing options you want.
+2. Connect the required MCP servers in the **scheduled agent's environment**.
+   Give it access to this checkout and the destination wiki. If the wiki uses
+   provider sync, connect that provider's MCP as well. Keep credentials in the
+   connections rather than in the prompt or config.
+3. Run the prompt once and check that the agent can read the selected sources
+   and resolve the intended wiki. The ingestion examples start in preview mode.
+4. Choose a cadence in your scheduler, then enable writes in the routine's
+   config when ready. Each run summarizes what it found, what it changed, and
+   any missing access or unresolved items.

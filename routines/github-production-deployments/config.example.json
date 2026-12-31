@@ -1,0 +1,14 @@
+{
+  "wiki": { "profile": "engineering" },
+  "mode": "preview",
+  "startAt": "2026-12-01T00:00:00Z",
+  "statePath": "/path/to/routine-state/deployments.json",
+  "repositories": [
+    { "repository": "example/service" },
+    {
+      "repository": "example/web",
+      "workflows": [".github/workflows/deploy.yml"],
+      "environments": ["production"]
+    }
+  ]
+}

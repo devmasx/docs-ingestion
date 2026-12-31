@@ -26,6 +26,11 @@ Pick one:
 - Fill missing frontmatter (type, tags, summary) when it can be derived
   from the note: no
 
+## Report publishing
+
+- Publish reports to GitHub: no
+<!-- Example opt-in: Publish reports to GitHub: yes, repository example/wiki, branch review-reports, prefix docs/ -->
+
 ## Limits
 
 - At most 10 automatic fixes per pull request. Leave the rest for the
