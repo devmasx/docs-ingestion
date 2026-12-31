@@ -1,20 +1,51 @@
 # docs-ingestion
 
-**Your first persistent memory for AI agents.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
+**Give your AI assistant a memory you can read and edit.** Save decisions, meeting notes, and useful documents in a wiki on your computer. Your assistant can look them up in a new chat.
 
-![docs-ingestion turns records from built-in or custom sources into a Markdown wiki and a local structured index. Any compatible AI agent can retrieve context via MCP. Export Markdown to GitHub, Google Drive, Notion, or a custom destination.](docs/documentation-workflow.png)
+## 1. Install
 
-## Set up docs-ingestion
-
-### 1. Install the skill
-
-Install the skill once at user level with [skills.sh](https://skills.sh/) so you can use it in multiple projects:
+**Open your terminal and run this command** to add docs-ingestion to your assistant.
 
 ```sh
 npx skills add https://github.com/devmasx/docs-ingestion --skill docs-ingestion --global
 ```
 
-### 2. Paste this prompt into your agent
+**Then paste this message into your assistant.**
+
+> I installed docs-ingestion. Set it up on this computer so you can save and find notes in my wiki. Reuse my wiki if I already have one. Otherwise, create a Memory folder. Check that the setup works and tell me where to open my notes.
+
+If your assistant asks you to restart it, reopen it and say **“Check my docs-ingestion setup.”** [Manual setup and troubleshooting](#technical-reference)
+
+## 2. How it works
+
+1. **Save a note.** Share a meeting note and ask, “Save what we decided in my wiki and link to the source.”
+2. **Read or edit it.** Ask your assistant where it saved the note. Open it in Obsidian or any Markdown editor.
+3. **Find it again.** In a new chat, ask, “Look in my wiki. What did we decide in that meeting?”
+
+Your assistant reads and writes the same local files you can open yourself.
+
+<a href="docs/wiki-tree.svg"><img src="docs/wiki-tree.svg" alt="Example wiki folder with an index and notes" width="420"></a>
+
+## 3. Routines
+
+Routines are ready-to-copy instructions you schedule separately. Make sure the routine can use the docs-ingestion skill and open your wiki.
+
+**Self-review.** The [weekly wiki review](routines/wiki-review/README.md) checks your wiki and reports what needs attention. To publish the report on GitHub, give the routine a GitHub connection with write access.
+
+**Automatic ingestion.** Pick what you want the assistant to save:
+
+- [GitHub pull requests](routines/github-pr-ingestion/README.md) when they are merged.
+- [Jira issues](routines/jira-ingestion/README.md) when a sprint ends or an issue moves to Done, Discarded, or another final status you choose.
+- [Production deployments](routines/github-production-deployments/README.md) when GitHub Actions successfully deploys a repository you track.
+
+See the [routine catalog](routines/README.md) for what to connect and the [provider table](routines/PROVIDERS.md) for where to schedule it.
+
+## Technical reference
+
+<details>
+<summary>Manual setup and diagnostic checks</summary>
+
+### Detailed setup prompt
 
 ```text
 I've installed the docs-ingestion skill. Set up the MCP server and my
@@ -35,7 +66,7 @@ personal Markdown wiki using https://github.com/devmasx/docs-ingestion.
    and give me the exact prompt to finish verification in a new session.
 ```
 
-### 3. Check your setup
+### Check your setup
 
 Run `/docs-ingestion doctor` or ask your agent **“Check my docs-ingestion setup.”**
 The check reports the MCP connection, the resolved wiki path and how it was selected
@@ -44,37 +75,18 @@ and whether the MCP server runtime supports SQLite FTS5. It gives a fix for each
 failed check and runs without changing notes or settings, refreshing the search
 index, or triggering sync.
 
-## Save your first memory
+</details>
 
-With the [local MCP server](mcp/README.md) connected, try this with a real decision:
+<details>
+<summary>Preview an import or connect a source</summary>
 
-1. **Save it.** Give the agent a note or conversation and ask, “Use the ingestion skill to record why we chose this tool and link to the source.” You can also write a Markdown file yourself or start with notes you already have.
-2. **Read and edit it.** Open `index.md` in your wiki folder. Follow the link to the decision and edit the file in Obsidian or your preferred editor.
-3. **Find it in a new session.** Ask, “Why did we choose this tool? Look up the decision in my wiki and show me the original file.” The agent can find and read your edited version through MCP.
-
-The Markdown files are the source of truth. Use the wiki for decisions, learning notes, and personal procedures. Browse the documentation yourself and let your agent retrieve context from the same folder in future sessions.
-
-![Animated demo showing how to invoke /docs-ingestion with a Jira issue URL, a GitHub pull request URL, or a PDF attachment and save the result in the wiki](docs/docs-ingestion-demo-loop.gif)
-
-From your local checkout, open [the interactive demo](docs/ingesta-animada.html) in a browser to follow each step.
-
-- Browse the [wiki](wiki/index.md) and its [classification rules](wiki/labels.md).
-- Use the [ingestion skill](.agents/skills/docs-ingestion/SKILL.md) to turn meetings, tickets, and documents into notes with sources. In Claude Code, open this repository and invoke `/docs-ingestion` with the source material. Codex discovers the skill in `.agents/skills/` when working in the clone.
-- Connect the [local MCP server](mcp/README.md) to configure the wiki, search and read notes, and save new material from a compatible client.
-
-Open the wiki in any Markdown editor. The MCP server runs locally over stdio. The ingestion skill saves to the clone's `wiki/` folder by default. Choose a different local folder with `wiki_configure`.
-
-![Folder and document tree for the wiki](docs/wiki-tree.svg)
-
-## Preview an ingestion
+### Preview an ingestion
 
 Run `/docs-ingestion --dry-run <source>` or ask “Preview what ingesting this ticket would change in my wiki.” Attach the source or refer to material already in the conversation.
 
 The preview shows the resolved wiki path and the notes it would create, update, skip, or flag for review, along with any proposed edits to `index.md`. It uses the same classification and reconciliation steps as ingestion against the local wiki. It leaves wiki files untouched and skips automatic sync, even when `pull_on_open` is enabled. Ask to ingest when you’re ready to apply the plan.
 
-## Ingest from an external source
-
-
+### Ingest from an external source
 
 Source skills retrieve documents and pass them with their provenance to `docs-ingestion`. The shared skill classifies and reconciles the material, then saves Markdown notes through the docs-ingestion MCP.
 
@@ -96,46 +108,25 @@ Ask “Preview ingesting Jira issue https://example.atlassian.net/browse/TEAM-12
 
 To create your own workflow for meetings, email, or another source, use [create-ingestion-skills](.agents/skills/create-ingestion-skills/SKILL.md). For example, ask it to read weekly meeting transcripts, filter to the last seven days, and extract approved decisions with timestamps before ingestion.
 
-### Schedule recurring ingestion
+</details>
 
-Start with the Jira or GitHub releases skill above, or create a custom skill for your source. Test it once with your source connection and destination wiki. Then create a recurring task that names the skill, source, wiki, and cadence. For example, ask it to ingest updates from a Jira project every weekday at 9 a.m. and use issue keys to update existing notes on repeat runs.
+<details>
+<summary>Obsidian, search, sync, and wiki folders</summary>
 
-- **Claude Code (Anthropic).** Use Desktop scheduled tasks for a local wiki, or Cloud scheduled tasks (formerly Routines) when your cloud environment can reach the source and wiki. [Claude Code scheduling](https://code.claude.com/docs/en/overview#schedule-recurring-tasks)
-- **Codex / ChatGPT (OpenAI).** Use Codex Automations to invoke the skill in the project environment. ChatGPT Scheduled Tasks are another option when the task can reach both the source and the destination through its available tools. [Codex Automations](https://openai.com/index/introducing-the-codex-app/) · [ChatGPT Scheduled Tasks](https://developers.openai.com/training/walkthroughs/scheduled-tasks)
-- **Antigravity / Gemini (Google).** Use `/automation` in Antigravity App to create and enable a recurring run. Gemini Apps also offers Scheduled Actions for workflows that can run with its available tools. [Antigravity Automations](https://antigravity.google/docs/commands/automation) · [Gemini Scheduled Actions](https://support.google.com/gemini/answer/16316416)
-
-For a wiki stored on your computer, schedule the task in an environment that can run the local MCP server and write to the wiki folder.
-
-## Configurable routines
-
-Routines are prompts you schedule in your own agent environment. They live
-in [`routines/`](routines/README.md) outside the plugin. Choose a routine,
-edit its configuration, connect the required MCP servers in the scheduled
-environment, then give your scheduler the prompt from the routine README.
-
-| Routine | What it does | Connections |
-| --- | --- | --- |
-| [Wiki review](routines/wiki-review/README.md) | Produces a weekly wiki health report and can open a PR with mechanical fixes. | docs-ingestion MCP and writable wiki files. GitHub MCP with write access to publish reports or open fix PRs in GitHub. |
-| [GitHub PR ingestion](routines/github-pr-ingestion/README.md) | Ingests merged PRs from selected repositories and target branches. | GitHub MCP and docs-ingestion MCP. |
-| [Jira ingestion](routines/jira-ingestion/README.md) | Ingests issues when a sprint closes or when they move to Done, Discarded, or another terminal workflow state. | Jira MCP and docs-ingestion MCP. |
-| [GitHub production deployment ingestion](routines/github-production-deployments/README.md) | Detects the Actions workflows that deploy to production and ingests successful deployments from repositories selected in JSON. | GitHub MCP with Actions and deployment access, plus docs-ingestion MCP. |
-
-![Example wiki-review report](routines/wiki-review/example-report.svg)
-
-## Use the wiki with Obsidian
+### Use the wiki with Obsidian
 
 - **Starting fresh?** Use [Open folder as vault](https://obsidian.md/help/vault) to open the wiki folder in Obsidian, then open `index.md`.
 - **Already have a vault?** Create a folder such as `Memory/` inside it, copy the contents of [`wiki/`](wiki/) into that folder, and select it as the MCP server's wiki folder. Your wiki sits alongside your personal notes, and you can link between them in Obsidian.
 
 Obsidian and your agent work with the same local files. When you edit a note in Obsidian, the agent can read the updated file on its next lookup.
 
-## Search the wiki
+### Search the wiki
 
 The MCP server uses a local SQLite FTS5 index to search note paths and Markdown text. It refreshes the index before searching, so edits made in Obsidian or another editor show up in the results. The agent can open the original note from any result. Search requires Node.js 22.13 or later with FTS5.
 
 Your Markdown files remain the source of truth. SQLite can be rebuilt with `wiki_reindex`. The current storage adapter reads and writes local Markdown. You can point it at a folder managed by a desktop sync client if that client exposes the files on disk. Provider skills can synchronize the local wiki through the cloud MCP servers you connect.
 
-## Sync across computers
+### Sync across computers
 
 Install the router and the provider skills you want, then connect the provider's MCP in your agent:
 
@@ -158,7 +149,7 @@ For Drive, use `provider: google-drive` and `target.folder_id`. For Notion, use 
 
 To use your own sync skill, set `provider`, `skill`, and the target fields it expects. The [sync contract](.agents/skills/wiki-sync/references/sync-contract.md) explains how to preserve Markdown and handle conflicts.
 
-## Choose your wiki folder
+### Choose your wiki folder
 
 ![Start locally with the stdio MCP or deploy it behind a Streamable HTTP gateway. The MCP selects a saved vault profile, discovers the nearest project vault, or falls back to the default folder.](docs/mcp-and-vaults.png)
 
@@ -168,7 +159,7 @@ Once the MCP server is connected, tell your agent, **“Use `/path/to/my-wiki` a
 
 The next wiki operation uses the selected folder, and the selection persists across MCP server restarts. Use `action: "get"` to check the active folder or `action: "reset"` to return to the clone's `wiki/` folder.
 
-### Switch between personal and client wikis
+#### Switch between personal and client wikis
 
 Install the MCP server once. For each client or project, copy the [wiki template](wiki/) into a `.wiki/` folder. Open your agent in that project or one of its subfolders. The agent passes its working directory to the MCP, which finds the nearest project wiki. Outside a configured project, it uses your default wiki.
 
@@ -191,3 +182,7 @@ In Claude Code, run `/docs-ingestion where` to see the active vault and its abso
 Project discovery and conversation-level profile overrides both work with the same MCP installation. [Architecture diagrams](docs/architecture/README.md) · [MCP configuration reference](mcp/README.md#contextos-de-wiki).
 
 If your client already had the MCP server running when you updated the repository, restart the server to load the updated tools.
+
+</details>
+
+[Workflow diagram](docs/documentation-workflow.png) · [Animated demo](docs/docs-ingestion-demo-loop.gif) · [Interactive demo in your local checkout](docs/ingesta-animada.html) · [Wiki template](wiki/index.md) · [Classification rules](wiki/labels.md)

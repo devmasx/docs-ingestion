@@ -1,24 +1,16 @@
 # Configurable routines
 
-Routines are prompts and configuration examples that you give to a scheduler.
-They live in this repository outside the plugin. Installing the plugin does
-not install, enable, or schedule any routine.
+Pick a routine, then use the [provider table](PROVIDERS.md) to choose where to schedule it. You set up routines separately from the plugin.
 
-| Routine | When it runs | Connections |
+Every routine needs the [docs-ingestion skill](../.agents/skills/docs-ingestion/SKILL.md) loaded and access to your wiki, either in a folder or in a GitHub repository. Give it permission to save notes or reports where you want them.
+
+| Routine | When it runs | Connections to add |
 | --- | --- | --- |
-| [Wiki review](wiki-review/README.md) | Weekly, or on your own schedule | docs-ingestion MCP and writable wiki files. GitHub MCP with write access if you publish reports or open fix PRs in GitHub. |
-| [GitHub PR ingestion](github-pr-ingestion/README.md) | Polls for merged pull requests | GitHub MCP with read access to the selected repositories and PR details, plus docs-ingestion MCP with write access to the wiki. |
-| [Jira ingestion](jira-ingestion/README.md) | Polls for closed sprints and transitions into configured terminal states | Jira MCP with access to boards, sprints, issues, and status history, plus docs-ingestion MCP with write access to the wiki. |
-| [GitHub production deployment ingestion](github-production-deployments/README.md) | Polls for successful production deployments from GitHub Actions | GitHub MCP with access to Actions and deployment evidence in the selected repositories, plus docs-ingestion MCP with write access to the wiki. |
+| [Wiki review](wiki-review/README.md) | Weekly, or on your own schedule | GitHub with write access if you publish reports or open fix PRs there. |
+| [GitHub PR ingestion](github-pr-ingestion/README.md) | Checks for merged pull requests | GitHub with read access to the selected repositories and pull requests. |
+| [Jira ingestion](jira-ingestion/README.md) | Checks for closed sprints and issues that reach a final status | Jira with access to the selected boards, sprints, issues, and status history. |
+| [Production deployment ingestion](github-production-deployments/README.md) | Checks for successful production deployments | GitHub with access to Actions and deployment records in the selected repositories. |
 
-1. Pick a routine and copy its example configuration. Set the sources,
-   destination wiki, and any filters or publishing options you want.
-2. Connect the required MCP servers in the **scheduled agent's environment**.
-   Give it access to this checkout and the destination wiki. If the wiki uses
-   provider sync, connect that provider's MCP as well. Keep credentials in the
-   connections rather than in the prompt or config.
-3. Run the prompt once and check that the agent can read the selected sources
-   and resolve the intended wiki. The ingestion examples start in preview mode.
-4. Choose a cadence in your scheduler, then enable writes in the routine's
-   config when ready. Each run summarizes what it found, what it changed, and
-   any missing access or unresolved items.
+1. Open a routine and copy its example configuration and prompt.
+2. Connect the services it needs in the tool that will run it.
+3. Run it once to check the results, then choose a schedule. The ingestion examples start in preview mode.

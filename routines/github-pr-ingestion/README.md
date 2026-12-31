@@ -3,7 +3,8 @@
 Ingest merged PRs from repositories you select. The GitHub MCP needs read
 access to those repositories and enough PR data to retrieve the merge time,
 target branch, description, linked context, and changed files or diff.
-The docs-ingestion MCP needs access to the destination wiki.
+Load the [docs-ingestion skill](../../.agents/skills/docs-ingestion/SKILL.md)
+and give the routine access to your wiki folder or GitHub repository.
 
 Copy [config.example.json](config.example.json), set the wiki and repository
 list, and place the config and state file where the scheduled agent can
