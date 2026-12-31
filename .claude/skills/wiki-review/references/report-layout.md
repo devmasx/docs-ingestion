@@ -30,8 +30,10 @@ under 860px.
   text and briefly confirms.
 - When the finding was auto-fixed, replace the prompt box with a green
   **Auto-fixed** badge, one line saying what changed, and the link to the
-  grouped pull request. The owner should see at a glance what is already
-  handled and what still waits for them.
+  grouped pull request, stating whether it awaits the owner's merge
+  (pull request mode) or was merged automatically (full automation
+  mode). The owner should see at a glance what is already handled and
+  what still waits for them.
 
 ## Tone
 

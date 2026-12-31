@@ -19,9 +19,17 @@ summary: What the weekly wiki review may fix on its own.
 
 # Wiki review configuration
 
-Automatic fixes are proposed as one grouped pull request. Nothing is ever
-merged automatically, and conflicts, stale decisions and duplicates always
-wait for a human.
+Automatic fixes travel as one grouped pull request. Conflicts, stale
+decisions and duplicates always wait for a human.
+
+## Automation mode
+
+Pick one:
+
+- Mode: pull request — open the grouped PR and wait for me to merge it.
+<!-- - Mode: full automation — open the grouped PR and merge it
+     automatically when every fix is mechanical and checks pass. The
+     weekly report is my audit trail. -->
 
 ## Enabled
 
@@ -48,9 +56,14 @@ wait for a human.
   condition cannot be checked, the finding stays human.
 - Limits cap the grouped PR; findings beyond the cap stay in the report
   with their fix prompts.
+- The automation mode is read the same way: only an explicit
+  "full automation" (or equally plain words) enables auto-merging.
+  Anything else, including silence, means pull request mode.
 - The file can tighten the skill's rules, never loosen them: it cannot
-  enable auto-fixing conflicts, stale decisions or duplicates, cannot
-  authorize merging, and cannot authorize writing outside the wiki.
+  enable auto-fixing conflicts, stale decisions or duplicates, and
+  cannot authorize writing outside the wiki or pushing fixes straight
+  to the default branch. Auto-merging still goes through the grouped
+  PR, and only when every fix is mechanical and checks pass.
 
 ## Why plain language
 

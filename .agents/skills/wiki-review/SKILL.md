@@ -1,15 +1,25 @@
 ---
 name: wiki-review
-description: Review a docs-ingestion Markdown wiki on a schedule. Report conflicts, stale decisions, broken links, orphans and classification drift as a self-contained HTML report with a copy-paste fix prompt per finding. Optionally open one grouped pull request with the mechanical fixes the wiki owner enabled in review.config.md.
+description: Review a docs-ingestion Markdown wiki on a schedule. Report conflicts, stale decisions, broken links, orphans and classification drift as a self-contained HTML report with a copy-paste fix prompt per finding. Optionally fix the mechanical findings the wiki owner enabled in review.config.md, either as one grouped pull request or, when the owner chose full automation, as a pull request merged automatically.
 ---
 
 # Wiki review
 
 Review is read-only by default. It changes nothing in the wiki unless the
 owner enabled automatic fixes in `review.config.md` (see
-[configuration](references/review-config.md)), and even then it only ever
-proposes them as a pull request for a human to merge. It never edits notes
-directly, never merges, and never resolves a conflict on its own.
+[configuration](references/review-config.md)). The owner picks one of two
+automation modes there:
+
+- **Pull request mode** (the safer default once fixes are enabled):
+  mechanical fixes land as one grouped pull request that a human reviews
+  and merges.
+- **Full automation mode**: the same grouped pull request is opened and
+  merged automatically, so the wiki heals itself and the report is the
+  audit trail. Choose this when the team trusts the mechanical rules and
+  wants zero-touch maintenance.
+
+Either way it never edits notes directly on the default branch and never
+resolves a conflict on its own.
 
 Run it weekly from the client's scheduler, or on demand with
 `/wiki-review` or a plain-language request such as "review my wiki".
@@ -87,21 +97,34 @@ Example, for a conflict:
 When `review.config.md` enables automatic fixes for a category, group all
 enabled `mechanical` findings into **one** pull request against the wiki
 repository, titled `wiki-review: mechanical fixes for <date>`, listing
-each fix and the finding it closes. One grouped PR, never one per finding:
-the owner reviews a single diff.
+each fix and the finding it closes. One grouped PR, never one per finding.
+
+Then follow the owner's automation mode:
+
+- **Pull request mode**: stop there. The owner reviews one diff and
+  merges when ready.
+- **Full automation mode**: merge the grouped PR automatically, but only
+  when every fix in it is `mechanical`, the branch is green under the
+  repository's own checks (when checks exist), and the PR touches nothing
+  outside the wiki. If any of that fails, leave the PR open, say why in
+  the report, and let a human decide. The merged PR and the report note
+  together are the audit trail: what changed, why, and how to revert it.
 
 Rules that configuration cannot override:
 
-- Only `mechanical` findings are ever auto-fixed.
-- The PR is a proposal. Never merge it, never push to the default branch.
+- Only `mechanical` findings are ever auto-fixed, in either mode.
+- Never push fixes directly to the default branch; they always travel
+  through the grouped PR, merged by a human or by full automation.
 - If the wiki is not a Git repository, or no GitHub connection is
   available, skip the PR and say so in the report; the fix prompts still
   cover every finding.
 - A fix that fails validation (revision mismatch, target reappeared)
   drops out of the PR and returns to the report as `human`.
 
-In the report, mark auto-fixed findings as **PR opened** with the PR link,
-so the owner sees what is already handled and what still needs them.
+In the report, mark auto-fixed findings as **Auto-fixed** with the PR
+link, saying whether the PR awaits the owner's merge or was already
+merged automatically, so the owner sees what is handled and what still
+needs them.
 
 ## Produce the report
 
