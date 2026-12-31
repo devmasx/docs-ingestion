@@ -1,5 +1,5 @@
 {
-  "wiki": { "profile": "engineering" },
+  "wiki": { "root": "/path/to/wiki" },
   "mode": "preview",
   "startAt": "2026-12-01T00:00:00Z",
   "statePath": "/path/to/routine-state/jira.json",

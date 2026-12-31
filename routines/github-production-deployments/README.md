@@ -4,7 +4,8 @@ Document successful production deployments from GitHub Actions in the
 repositories you choose. The GitHub MCP connection needs read access to those
 repositories, their workflow definitions, runs and jobs, and the deployment
 records or other run evidence needed to verify the environment and outcome.
-The docs-ingestion MCP needs access to the destination wiki.
+Load the [docs-ingestion skill](../../.agents/skills/docs-ingestion/SKILL.md)
+and give the routine access to your wiki folder or GitHub repository.
 
 Copy [config.example.json](config.example.json), select the wiki, set the
 starting time and state file, and list the repositories to track. For each
