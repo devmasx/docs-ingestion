@@ -1,0 +1,24 @@
+{
+  "name": "devmasx",
+  "owner": {
+    "name": "Miguel Savignano"
+  },
+  "plugins": [
+    {
+      "name": "docs-ingestion",
+      "source": "./",
+      "description": "Persistent Markdown memory for Claude Code. Save project decisions and source links in a local wiki you can open in Obsidian.",
+      "category": "productivity",
+      "tags": [
+        "agent-memory",
+        "markdown",
+        "obsidian",
+        "wiki",
+        "mcp"
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Tools for keeping project knowledge in a local Markdown wiki."
+  }
+}
