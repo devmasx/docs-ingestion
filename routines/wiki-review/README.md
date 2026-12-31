@@ -17,33 +17,23 @@ prompt to fix it. The mechanical findings can even fix themselves.
 *Example with invented data. Open [example-report.html](example-report.html)
 in a browser to see the real thing, copy buttons included.*
 
-## This is a routine, not a skill
+## Required connections
 
-That distinction is the point of this module, so it lives here in
-`routines/`, not with the skills:
+Schedule this routine yourself using the prompt below. It lives outside the
+plugin. Give the scheduled agent access to the docs-ingestion MCP and
+writable wiki files so it can save the Markdown note and the HTML report.
 
-- A **skill** is installed into your agent client and invoked while you
-  chat: ingest this, search that.
-- A **routine** is handed to a **scheduler** and forgotten. It runs when
-  you are not there, on a cadence, and leaves its work behind for you to
-  review when it suits you.
+Connect the **GitHub MCP** with repository contents write access to publish
+reports to GitHub. Set `Publish reports to GitHub` in
+[`review.config.md`](references/review-config.md) to the authorized repository
+and branch. The routine uploads the HTML report and the Markdown report note
+when it is enabled. GitHub wiki sync handles Markdown, so use the report
+publishing option to upload the HTML file.
 
-There is nothing to install. This folder is Markdown instructions
-([REVIEW.md](REVIEW.md)) plus references. Any agent that can read files
-and reach your wiki can run it — the scheduler is the only moving part,
-and you already have several.
-
-## Open source, no server, just an AI agent
-
-Everything here is open source and runs with **no server of ours, no
-account, no API key for this project, and nothing phoning home**. The
-routine is plain Markdown in this repository. The only runtime is an AI
-agent you already use — Claude, ChatGPT/Codex, Gemini, or any agent with
-file access — plus the local docs-ingestion MCP server you already run
-for ingestion. Your wiki stays in your folder or your Git repository,
-the report is a static HTML file, and the schedule lives in whichever
-scheduler you pick below. Fork it, adapt the instructions to your wiki,
-and it is yours.
+To open mechanical-fix PRs, give the GitHub connection write access to
+repository contents and pull requests in the wiki repository. Automatic
+merging also requires merge permission. Local reporting works with the wiki
+connection and filesystem access alone.
 
 ## What a run produces
 
@@ -80,7 +70,7 @@ You control the rest in a plain-language file, `review.config.md`, at
 your wiki root — copy [review.config.example.md](review.config.example.md)
 and edit the switches. No schema to learn; conditions like "never touch
 Decisions/" are honored as written. With no config file, the routine
-only reports and changes nothing.
+saves its reports and leaves reviewed notes as they are.
 
 When you enable categories, pick an automation mode:
 
@@ -109,10 +99,9 @@ my review.config.md automation mode, and send me the summary counts and
 the report path when you finish.
 ```
 
-Then pick where it runs. The one requirement: **the scheduled agent must
-be able to reach your wiki and the docs-ingestion MCP server**. For a
-wiki on your computer, that means a local scheduler; for a wiki in a Git
-repository, a cloud scheduler can clone it.
+Pick a scheduler that gives the agent access to the wiki and the MCP
+connections listed above. A local scheduler can use a wiki on your computer.
+A cloud scheduler can use a checkout of the wiki repository.
 
 - **Claude Code** — a Desktop scheduled task for a local wiki, or a Cloud
   scheduled task (formerly Routines) when the cloud environment can

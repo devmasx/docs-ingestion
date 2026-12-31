@@ -1,0 +1,11 @@
+{
+  "wiki": { "profile": "engineering" },
+  "mode": "preview",
+  "startAt": "2026-12-01T00:00:00Z",
+  "statePath": "/path/to/routine-state/jira.json",
+  "site": "https://example.atlassian.net",
+  "boardIds": [42],
+  "projects": [
+    { "key": "TEAM", "terminalStatuses": ["Done", "Discarded"] }
+  ]
+}

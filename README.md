@@ -106,35 +106,21 @@ Start with the Jira or GitHub releases skill above, or create a custom skill for
 
 For a wiki stored on your computer, schedule the task in an environment that can run the local MCP server and write to the wiki folder.
 
-## Routines: work that runs itself
+## Configurable routines
 
-Skills help while you chat. **Routines** are modules you hand to a
-scheduler — a Claude Code scheduled task, a ChatGPT scheduled task or
-Codex automation, a Gemini scheduled action, or a plain cron job — and
-then forget. They wake up on their cadence, do the job, and leave a
-report behind.
+Routines are prompts you schedule in your own agent environment. They live
+in [`routines/`](routines/README.md) outside the plugin. Choose a routine,
+edit its configuration, connect the required MCP servers in the scheduled
+environment, then give your scheduler the prompt from the routine README.
 
-This is a design priority for the whole project: **everything is open
-source and needs no server — just an AI agent you already use.** A
-routine is plain Markdown instructions in this repository. There is no
-hosted service, no account, and nothing phoning home; your wiki stays in
-your folder or your Git repository, and the schedule lives in whichever
-scheduler you already have.
-
-The first routine is [**wiki-review**](routines/wiki-review/README.md):
-a weekly health check that reports conflicts between notes, stale
-decisions, broken links, orphans and classification drift, leading with
-what changed and the trend. Every finding carries a copy-paste fix
-prompt for your agent of choice, and the mechanical findings can fix
-themselves as one grouped pull request — merged by you, or automatically
-if you enable full automation in a plain-language config file. Reports
-land in `History/Records/reports/` inside your wiki.
+| Routine | What it does | Connections |
+| --- | --- | --- |
+| [Wiki review](routines/wiki-review/README.md) | Produces a weekly wiki health report and can open a PR with mechanical fixes. | docs-ingestion MCP and writable wiki files. GitHub MCP with write access to publish reports or open fix PRs in GitHub. |
+| [GitHub PR ingestion](routines/github-pr-ingestion/README.md) | Ingests merged PRs from selected repositories and target branches. | GitHub MCP and docs-ingestion MCP. |
+| [Jira ingestion](routines/jira-ingestion/README.md) | Ingests issues when a sprint closes or when they move to Done, Discarded, or another terminal workflow state. | Jira MCP and docs-ingestion MCP. |
+| [GitHub production deployment ingestion](routines/github-production-deployments/README.md) | Detects the Actions workflows that deploy to production and ingests successful deployments from repositories selected in JSON. | GitHub MCP with Actions and deployment access, plus docs-ingestion MCP. |
 
 ![Example wiki-review report](routines/wiki-review/example-report.svg)
-
-See [routines/](routines/README.md) for the pattern and
-[the wiki-review README](routines/wiki-review/README.md) for setup in
-each scheduler.
 
 ## Use the wiki with Obsidian
 

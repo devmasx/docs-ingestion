@@ -3,10 +3,9 @@
 
 These are the instructions a scheduled agent follows on every run. Humans: start with the [README](README.md) in this folder; it explains what this routine is, why it is not a skill, and how to schedule it.
 
-Review is read-only by default. It changes nothing in the wiki unless the
-owner enabled automatic fixes in `review.config.md` (see
-[configuration](references/review-config.md)). The owner picks one of two
-automation modes there:
+By default, the routine saves the reports and leaves reviewed notes as they
+are. The owner can enable automatic fixes in `review.config.md` (see
+[configuration](references/review-config.md)) and choose one of two modes:
 
 - **Pull request mode** (the safer default once fixes are enabled):
   mechanical fixes land as one grouped pull request that a human reviews
@@ -134,8 +133,7 @@ each with its fix prompt and a copy button. No external assets; inline CSS
 and the copy script only. Save it inside the wiki at
 `History/Records/reports/wiki-review-<date>.html`, creating the `reports/`
 folder when needed, unless `review.config.md` names a different report
-folder. Keeping reports inside the wiki means they version and sync with
-the notes they describe, with no server involved.
+folder.
 
 Save the findings as a note too, so the monthly human review has the
 history inside the wiki: `History/Records/wiki-review-<date>.md` with
@@ -144,6 +142,14 @@ action class. Write it through `wiki_ingest` with the expected revision,
 like any other note. Skip the note only when the configuration disables
 it.
 
-Report back to the owner in chat with the counts, the PR link when one was
-opened, and where the HTML report was saved. Keep it to a few lines; the
-report carries the detail.
+When `review.config.md` explicitly enables GitHub report publishing and
+gives a repository and branch, verify the destination and its visibility.
+Use the GitHub MCP with contents write access to upload the HTML report
+and the Markdown report note if saved. Preserve their wiki-relative paths
+under the optional destination prefix. Use the current file SHA or an
+expected-head write to avoid overwriting concurrent edits. Restrict the
+upload to this run's report files. If GitHub access or the configured branch
+is unavailable, keep the local reports and state what blocked publishing.
+
+Report the counts, local HTML report path, any published report links, and
+any fix PR link.

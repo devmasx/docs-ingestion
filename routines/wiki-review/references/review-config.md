@@ -38,6 +38,11 @@ Pick one:
 - Fill missing frontmatter (type, tags, summary) when it can be derived
   from the note: no
 
+## Report publishing
+
+- Publish reports to GitHub: no
+<!-- Example opt-in: Publish reports to GitHub: yes, repository example/wiki, branch review-reports, prefix docs/ -->
+
 ## Limits
 
 - At most 10 automatic fixes per pull request. Leave the rest for the
@@ -65,6 +70,11 @@ Pick one:
   cannot authorize writing outside the wiki or pushing fixes straight
   to the default branch. Auto-merging still goes through the grouped
   PR, and only when every fix is mechanical and checks pass.
+
+GitHub report publishing is independent of the mechanical-fix mode. Enable it
+explicitly and give an existing repository and branch. The optional prefix
+places the files under a folder in that branch. The scheduled agent needs a
+GitHub MCP connection with contents write access to the destination.
 
 ## Why plain language
 
