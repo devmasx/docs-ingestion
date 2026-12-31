@@ -1,17 +1,17 @@
 ---
 type: reference
 tags: [documentation]
-summary: Punto de entrada para navegar la wiki.
+summary: Entry point for browsing the wiki.
 ---
 
 # Wiki
 
-| Carpeta | Pregunta que responde |
+| Folder | Question it answers |
 | --- | --- |
-| [Knowledge](Knowledge/) | ¿Qué sabemos hoy de los sistemas, dominios y productos? |
-| [History](History/) | ¿Qué pasó y cuándo? |
-| [Processes](Processes/) | ¿Cómo se hace? |
-| [Opportunities](Opportunities/) | ¿Qué merece mejorar y qué evidencia tenemos? |
-| [Decisions](Decisions/) | ¿Qué se propuso o decidió y por qué? |
+| [Knowledge](Knowledge/) | What do we know today about the systems, domains and products? |
+| [History](History/) | What happened, and when? |
+| [Processes](Processes/) | How is it done? |
+| [Opportunities](Opportunities/) | What is worth improving, and what evidence do we have? |
+| [Decisions](Decisions/) | What was proposed or decided, and why? |
 
-Consulta la [clasificación](labels.md) para elegir el tipo de nota y su carpeta.
+See the [classification rules](labels.md) to choose a note type and folder.

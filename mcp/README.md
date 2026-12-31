@@ -1,72 +1,72 @@
-# MCP local de la wiki
+# Local wiki MCP
 
-El servidor arranca en tu máquina como proceso stdio y usa tus archivos locales. No requiere desplegar un servicio ni configurar una base de datos. Cada cliente MCP inicia su propio proceso.
+The server runs on your machine as a stdio process and uses your local files. It needs no deployed service and no database setup. Each MCP client starts its own process.
 
-Desde el clon, instala las dependencias con `npm ci --prefix mcp`. Registra un servidor de tipo stdio con el comando `node` y la ruta absoluta a `mcp/server.js` como argumento.
+From the clone, install dependencies with `npm ci --prefix mcp`. Register a stdio server with the `node` command and the absolute path to `mcp/server.js` as its argument.
 
 ```json
 {
   "mcpServers": {
     "docs-ingestion": {
       "command": "node",
-      "args": ["/ruta/al/clon/docs-ingestion/mcp/server.js"]
+      "args": ["/path/to/clone/docs-ingestion/mcp/server.js"]
     }
   }
 }
 ```
 
-## Carpeta activa
+## Active folder
 
-Por defecto, el backend `filesystem` lee y escribe en `wiki/` junto a `mcp/` en el clon. Para usar otra wiki, pide al cliente que llame a `wiki_configure` con una carpeta local existente y su ruta absoluta.
+By default, the `filesystem` backend reads and writes in `wiki/` next to `mcp/` in the clone. To use another wiki, ask the client to call `wiki_configure` with an existing local folder and its absolute path.
 
 ```json
 {
   "action": "set",
   "backend": "filesystem",
-  "root": "/ruta/a/mi-wiki"
+  "root": "/path/to/my-wiki"
 }
 ```
 
-La ruta apunta directamente a la carpeta que contiene `index.md` y `labels.md`. Si partes de una carpeta vacía, copia allí el contenido de `wiki/` para conservar la estructura y las reglas de clasificación. Cambiar la carpeta selecciona otra wiki y conserva las notas en sus ubicaciones originales.
+The path points directly at the folder containing `index.md` and `labels.md`. If you start from an empty folder, copy the contents of `wiki/` there to keep the structure and classification rules. Switching folders selects another wiki and leaves notes in their original locations.
 
-La selección persiste en `mcp/.wiki-config.json`, un archivo local ignorado por Git y compartido por los clientes que arrancan el mismo clon. `{"action":"get"}` consulta la selección y `{"action":"reset"}` vuelve a la wiki del clon. El servidor aplica los cambios en la siguiente llamada. Cada operación usa el backend activo. El disponible hoy es `filesystem`.
+The selection persists in `mcp/.wiki-config.json`, a local file ignored by Git and shared by clients that start the same clone. `{"action":"get"}` reads the selection and `{"action":"reset"}` returns to the clone's wiki. The server applies changes on the next call. Every operation uses the active backend. The one available today is `filesystem`.
 
-| Herramienta | Uso |
+| Tool | Use |
 | --- | --- |
-| `wiki_configure` | Consulta y cambia el destino activo, gestiona perfiles o restablece la wiki del clon |
-| `wiki_list` | Lista las rutas de las notas, con un prefijo opcional |
-| `wiki_read` | Devuelve el Markdown y la revisión de una ruta exacta |
+| `wiki_configure` | Reads and changes the active destination, manages profiles, or resets to the clone's wiki |
+| `wiki_list` | Lists note paths, with an optional prefix |
+| `wiki_read` | Returns the Markdown and revision for an exact path |
 | `wiki_doctor` | Checks wiki selection, required Markdown files, and SQLite FTS5 in memory without writes or sync |
-| `wiki_search` | Actualiza el índice SQLite FTS5 y busca en las rutas y el texto de las notas |
-| `wiki_sync_config` | Lee el `sync.yml` de la wiki seleccionada para que la skill ejecute la sincronización |
-| `wiki_reindex` | Relee todos los Markdown de la wiki seleccionada para reconstruir su índice |
-| `wiki_ingest` | Crea o actualiza una nota Markdown en el destino activo |
+| `wiki_search` | Updates the SQLite FTS5 index and searches note paths and text |
+| `wiki_sync_config` | Reads the selected wiki's `sync.yml` so the skill can run synchronization |
+| `wiki_reindex` | Rereads every Markdown file in the selected wiki to rebuild its index |
+| `wiki_ingest` | Creates or updates a Markdown note in the active destination |
 
-## Contextos de wiki
+## Wiki contexts
 
-El cliente puede enviar `cwd` con la ruta absoluta de su carpeta de trabajo. El MCP busca desde ahí hacia arriba la primera `.wiki/` o `.wiki.json`. En el mismo nivel tiene prioridad `.wiki.json`. Con `{"root":"docs"}` en ese archivo, la wiki es `docs/` dentro del proyecto. La ruta debe ser relativa y quedar dentro de la carpeta del marcador. Si falta toda configuración de proyecto, se usa la wiki predeterminada. Si el marcador es inválido, la llamada falla para que el agente pueda mostrar el problema.
+The client can send `cwd` with the absolute path of its working folder. The MCP searches upward from there for the first `.wiki/` or `.wiki.json`. At the same level, `.wiki.json` takes priority. With `{"root":"docs"}` in that file, the wiki is `docs/` inside the project. The path must be relative and stay inside the marker's folder. If no project configuration exists, the default wiki is used. If the marker is invalid, the call fails so the agent can show the problem.
 
-`wiki_configure` con `action: get` y `cwd` indica la ruta, el origen de la selección y la carpeta de proyecto cuando se detecta una wiki. Pasa el mismo `cwd` a `wiki_list`, `wiki_read`, `wiki_search` y `wiki_ingest`. Si el usuario elige un perfil explícito, pasa `profile` en todas esas llamadas. El perfil explícito tiene prioridad sobre `cwd`. Cada cliente puede resolver su propio contexto con el mismo servidor instalado.
+`wiki_configure` with `action: get` and `cwd` reports the path, the selection source and the project folder when a wiki is detected. Pass the same `cwd` to `wiki_list`, `wiki_read`, `wiki_search` and `wiki_ingest`. If the user picks an explicit profile, pass `profile` on all those calls. An explicit profile takes priority over `cwd`. Each client can resolve its own context with the same installed server.
 
-| Operación | Argumentos de `wiki_configure` |
+| Operation | `wiki_configure` arguments |
 | --- | --- |
-| Detectar la wiki desde el proyecto | `{"action":"get","cwd":"/ruta/absoluta/cliente/app"}` |
-| Guardar un perfil | `{"action":"save","profile":"trabajo","root":"/ruta/absoluta/trabajo"}` |
-| Consultar un perfil para una conversación | `{"action":"get","profile":"trabajo"}` |
-| Listar perfiles y carpetas | `{"action":"list"}` |
-| Establecer el perfil predeterminado | `{"action":"use","profile":"trabajo"}` |
-| Restablecer la wiki predeterminada del clon | `{"action":"reset"}` |
+| Detect the wiki from the project | `{"action":"get","cwd":"/absolute/path/client/app"}` |
+| Save a profile | `{"action":"save","profile":"work","root":"/absolute/path/work"}` |
+| Read a profile for a conversation | `{"action":"get","profile":"work"}` |
+| List profiles and folders | `{"action":"list"}` |
+| Set the default profile | `{"action":"use","profile":"work"}` |
+| Reset to the clone's default wiki | `{"action":"reset"}` |
 
-Los nombres usan hasta 48 letras minúsculas, dígitos, guiones y guiones bajos, con una letra o un dígito al principio. Los perfiles se guardan en `mcp/.wiki-profiles/`, ignorada por Git. `reset` conserva los perfiles guardados. Las operaciones sin `cwd` ni `profile` mantienen el comportamiento anterior y usan el destino predeterminado.
+Names use up to 48 lowercase letters, digits, hyphens and underscores, starting with a letter or digit. Profiles are stored in `mcp/.wiki-profiles/`, ignored by Git. `reset` keeps saved profiles. Operations without `cwd` or `profile` keep the previous behavior and use the default destination.
 
-## Escrituras
+## Writes
 
-La skill prepara el Markdown y llama a `wiki_ingest` una vez por nota. Envía `root` obtenido de `wiki_configure`, una ruta relativa `path`, el `markdown` completo y `expectedRevision`. Usa `null` para crear una nota o la revisión devuelta por `wiki_read` para actualizarla. Si el destino cambió o la revisión ya no coincide, vuelve a leer antes de reintentar. Cada llamada devuelve la ruta, la revisión y si la nota se creó, actualizó o ya tenía ese contenido.
+The skill prepares the Markdown and calls `wiki_ingest` once per note. It sends the `root` obtained from `wiki_configure`, a relative `path`, the full `markdown` and `expectedRevision`. Use `null` to create a note or the revision returned by `wiki_read` to update it. If the destination changed or the revision no longer matches, reread before retrying. Each call returns the path, the revision and whether the note was created, updated or already had that content.
 
-Las rutas usan `/` y terminan en `.md`. Las escrituras crean las subcarpetas necesarias dentro de la wiki y comprueban que la ruta no cruce enlaces simbólicos. El MCP escribe archivos locales. Cada equipo puede revisar y versionar los cambios con su flujo de Git.
+Paths use `/` and end in `.md`. Writes create the needed subfolders inside the wiki and check that the path does not cross symbolic links. The MCP writes local files. Each team can review and version changes with its own Git flow.
 
-## Almacenamiento e índice
+## Storage and index
 
-Los Markdown locales son la fuente de verdad. La búsqueda usa Node.js 22.13 o posterior con SQLite FTS5. Antes de buscar, el MCP revisa los archivos nuevos, editados, eliminados o movidos. Solo relee el contenido de los archivos que han cambiado. `wiki_reindex` fuerza una lectura completa y acepta los mismos selectores `cwd` y `profile`. Cada combinación de backend y destino tiene su propio archivo de índice en `mcp/.wiki-index/`, ignorado por Git. El índice contiene texto de las notas y se vuelve a crear si se elimina con el servidor detenido.
+Local Markdown files are the source of truth. Search uses Node.js 22.13 or later with SQLite FTS5. Before searching, the MCP checks new, edited, deleted or moved files. It only rereads the contents of files that changed. `wiki_reindex` forces a full read and accepts the same `cwd` and `profile` selectors. Each backend-and-destination combination has its own index file in `mcp/.wiki-index/`, ignored by Git. The index contains note text and is recreated if deleted while the server is stopped.
 
-`storage.js` registra los adaptadores. Cada adaptador resuelve su identificador de destino con `resolveRoot` y abre un almacén con `list`, `read` y `write`. El almacén conserva las rutas relativas y el contrato de revisión de las notas. Puede ofrecer `listIndexEntries` con una marca por archivo para evitar releer contenido sin cambios. La búsqueda usa este contrato independientemente del adaptador. Hoy se incluye el adaptador de archivos locales. La [sincronización](../README.md#sync-across-computers) se ejecuta en el agente mediante las skills de proveedor. `wiki_sync_config` lee la configuración de la wiki local seleccionada. Los MCP de proveedor se conectan por separado y gestionan sus credenciales.
+`storage.js` registers the adapters. Each adapter resolves its destination identifier with `resolveRoot` and opens a store with `list`, `read` and `write`. The store keeps relative paths and the notes' revision contract. It can offer `listIndexEntries` with a per-file marker to avoid rereading unchanged content. Search uses this contract regardless of the adapter. Today the local-files adapter is included. [Synchronization](../README.md#sync-across-computers) runs in the agent through the provider skills. `wiki_sync_config` reads the selected local wiki's configuration. Provider MCPs connect separately and manage their own credentials.
