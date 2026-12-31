@@ -1,9 +1,43 @@
 ---
 name: docs-ingestion
-description: Ingest or preview meetings, tickets, documents, and text in a Markdown wiki. Classify claims, reconcile duplicates and conflicts, and choose canonical notes.
+description: Set up a local Markdown wiki and its MCP server, or ingest or preview meetings, tickets, documents, and text in a Markdown wiki. Classify claims, reconcile duplicates and conflicts, and choose canonical notes.
 ---
 
 # Documentation ingestion
+
+## Setup
+
+Use this workflow for `/docs-ingestion setup` or a request to install or set
+up docs-ingestion. Finish setup and report the result without ingesting notes.
+
+1. Reuse a stable checkout of [docs-ingestion](https://github.com/devmasx/docs-ingestion)
+   or clone it into a permanent local folder such as `~/docs-ingestion`.
+   Use Node.js 22.13 or later with SQLite FTS5 and run `npm ci --prefix mcp`
+   from the checkout. Install this skill in the client if needed and supported.
+2. Register a local user-level stdio MCP server named `docs-ingestion` in
+   the current client. Set the command to `node` and its argument to the
+   absolute path to the checkout's `mcp/server.js`. Reuse a working
+   registration and preserve the client's other settings. Use the client's
+   supported MCP configuration mechanism.
+3. Reuse the user's configured personal wiki. Ask `wiki_configure` with
+   `action: get` and no context selector for the default and distinguish a
+   configured wiki from the bundled template. If the server requires a
+   restart, inspect the checkout's existing `mcp/.wiki-config.json` for the
+   saved default. Preserve invalid or ambiguous existing settings and report
+   what needs resolving. With no configured personal wiki, use `~/Memory`
+   or a `Memory` folder in the Obsidian vault the user supplied. Copy the
+   contents of `wiki/` into the destination only when it is new or empty.
+   Preserve existing notes and report any missing template files in a
+   nonempty folder.
+4. To select a new default, call `wiki_configure` with `action: set`,
+   `backend: filesystem`, and the destination's absolute path as `root`.
+   Run the doctor workflow below for the personal wiki using no context
+   selector. If the client needs a restart, finish registration and wiki
+   preparation first. Give the user a copyable prompt for the new session
+   with the exact path, any pending `wiki_configure` call, and a request
+   to run `/docs-ingestion doctor`.
+5. Report the wiki's absolute path and what was verified. In Obsidian, open
+   the folder as a vault or open `Memory/index.md` from the existing vault.
 
 ## Choose the mode
 
@@ -15,6 +49,7 @@ description: Ingest or preview meetings, tickets, documents, and text in a Markd
 
 In clients with slash commands, use `/docs-ingestion` with the following subcommands. Accept equivalent plain-language instructions. Run the subcommand and report the resolved path where applicable, then stop without ingesting.
 
+- `setup` follows the setup workflow above.
 - `use <profile>` calls `wiki_configure` with `action: get` and `profile`. Use that profile for operations in this conversation until the user chooses another or changes working directories.
 - `auto` returns to wiki discovery from the working directory. Clear the profile selected in the conversation.
 - `where` shows the profile, if any, and resolved path for the current context.
