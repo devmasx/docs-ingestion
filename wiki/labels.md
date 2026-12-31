@@ -1,27 +1,27 @@
 ---
 type: reference
 tags: [documentation]
-summary: Tipos de memoria, rutas y etiquetas de la wiki.
+summary: Memory types, routes and tags for the wiki.
 ---
 
-# Clasificación de la wiki
+# Wiki classification
 
-Cada nota tiene un `type`, de una a seis etiquetas temáticas y un `summary` de una frase. La carpeta organiza la navegación y el tipo indica qué contiene la nota.
+Every note has a `type`, one to six topical tags and a one-sentence `summary`. The folder organizes browsing; the type says what the note contains.
 
-| Conocimiento | Tipo | Carpeta | Qué guarda |
+| Knowledge | Type | Folder | What it stores |
 | --- | --- | --- | --- |
-| Vigente | reference | `Knowledge/Architecture/`, `Knowledge/Repositories/` | Aplicaciones, dominios, ejecución de los sistemas y repositorios. Enlaza la documentación canónica del servicio. |
-| Vigente | product | `Knowledge/Products/` | Producto y catálogo |
-| Episódico | meeting | `History/Meetings/` | Conversación y acuerdos de una reunión fechada |
-| Episódico | record | `History/Records/` | Fuentes históricas y afirmaciones por confirmar |
-| Episódico | sprint | `History/Sprints/` | Entregas y cambios de una iteración |
-| Episódico | incident | `History/incidents/` | Impacto, cronología y recuperación |
-| Episódico | security-patch | `History/security-patches/` | Aplicación y validación de un parche |
-| Procedimental | runbook | `Processes/Runbooks/<área>/` | Pasos, verificaciones y recuperación de una operación técnica |
-| Procedimental | process | `Processes/` | Actividades recurrentes, responsables y cómo comprobar el resultado |
-| Oportunidad | opportunity | `Opportunities/` | Necesidad o fricción observada, evidencia e impacto |
-| Decisión | decision | `Decisions/` | Alternativas, resolución y consecuencias cuando afectan a varios equipos |
+| Current | reference | `Knowledge/Architecture/`, `Knowledge/Repositories/` | Applications, domains, system runtime and repositories. Links to the service's canonical documentation. |
+| Current | product | `Knowledge/Products/` | Product and catalog |
+| Episodic | meeting | `History/Meetings/` | Conversation and agreements from a dated meeting |
+| Episodic | record | `History/Records/` | Historical sources and claims pending confirmation |
+| Episodic | sprint | `History/Sprints/` | Deliveries and changes from one iteration |
+| Episodic | incident | `History/incidents/` | Impact, timeline and recovery |
+| Episodic | security-patch | `History/security-patches/` | Applying and validating a patch |
+| Procedural | runbook | `Processes/Runbooks/<area>/` | Steps, checks and recovery for a technical operation |
+| Procedural | process | `Processes/` | Recurring activities, owners and how to verify the result |
+| Opportunity | opportunity | `Opportunities/` | Observed need or friction, evidence and impact |
+| Decision | decision | `Decisions/` | Alternatives, resolution and consequences when they affect several teams |
 
-Las propuestas transversales empiezan como notas `type: decision` con `status: proposed`. Actualiza el estado a `accepted`, `rejected` o `superseded` cuando corresponda y conserva la ruta de la nota. Registra la implementación por separado cuando se pueda verificar. Los ADRs de un solo servicio pueden conservarse junto a su código, con un enlace desde su ficha en la wiki.
+Cross-cutting proposals start as `type: decision` notes with `status: proposed`. Update the status to `accepted`, `rejected` or `superseded` when appropriate and keep the note's path. Record the implementation separately once it can be verified. Single-service ADRs can stay next to their code, linked from their wiki entry.
 
-Empieza por las etiquetas `documentation`, `architecture`, `operations`, `product`, `security` y `delivery`. Si surge un tema recurrente que no encaja, añade aquí la etiqueta con su definición.
+Start with the tags `documentation`, `architecture`, `operations`, `product`, `security` and `delivery`. If a recurring topic does not fit, add the tag here with its definition.
