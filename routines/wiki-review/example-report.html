@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki review · 2026-12-28</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1d212b; --text:#e8eaf0; --muted:#9aa3b2;
+    --line:#262b36; --accent:#7c9cff; --high:#ff6b6b; --med:#ffb454; --low:#8b93a7; --ok:#4ade80;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}
+  h1{font-size:22px;margin:0}
+  h1 .wiki{color:var(--accent)}
+  .meta{color:var(--muted);font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .card .n{font-size:28px;font-weight:700;line-height:1.1}
+  .card .l{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .card.high .n{color:var(--high)} .card.med .n{color:var(--med)} .card.ok .n{color:var(--ok)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+  @media (max-width:860px){.cols{grid-template-columns:1fr}}
+  h2{font-size:16px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+  h2 .count{color:var(--muted);font-weight:400;font-size:13px}
+  .cols h2:first-child{margin-top:6px}
+  .finding{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--low);border-radius:10px;padding:12px 16px;margin:10px 0}
+  .finding.high{border-left-color:var(--high)} .finding.med{border-left-color:var(--med)}
+  .finding .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .badge{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+  .badge.high{color:var(--high);border-color:var(--high)} .badge.med{color:var(--med);border-color:var(--med)}
+  .finding .title{font-weight:600}
+  .finding p{margin:6px 0 0;color:#c9cedb}
+  .finding .paths{margin-top:8px;font-size:13px;color:var(--muted)}
+  code{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:12.5px;color:#cdd6f4}
+  .prompt{margin-top:10px;background:#10131a;border:1px dashed #333a4a;border-radius:10px;padding:10px 12px;position:relative}
+  .prompt .plabel{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .prompt p{margin:0;font-size:13.5px;color:#dbe2f2;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.5}
+  .prompt button{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer}
+  .prompt button:hover{border-color:var(--accent);color:var(--accent)}
+  .clean{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--muted)}
+  .clean b{color:var(--ok)}
+  .clean ul{margin:6px 0 0;padding-left:18px}
+  .clean li{margin:3px 0}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+  .trend{display:flex;gap:6px;align-items:flex-end;height:52px;margin-top:6px}
+  .trend i{display:block;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:4px 4px 0 0}
+  .trend i.now{background:var(--accent)}
+  .trendlabels{display:flex;gap:6px;margin-top:4px}
+  .trendlabels span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Wiki review · <span class="wiki">company wiki</span></h1>
+    <div class="meta">Week of 2026-12-22 → 2026-12-28 · generated 2026-12-28 09:00 · 214 notes scanned</div>
+  </header>
+
+  <div class="cards">
+    <div class="card"><div class="n">9</div><div class="l">Notes changed this week</div></div>
+    <div class="card ok"><div class="n">−3</div><div class="l">Open findings vs last week</div></div>
+    <div class="card high"><div class="n">2</div><div class="l">Needs a human decision</div></div>
+    <div class="card med"><div class="n">3</div><div class="l">Fix when you can</div></div>
+    <div class="card ok"><div class="n">2</div><div class="l">Auto-fixed · <a href="#" style="color:var(--accent)">PR #42</a> merged automatically</div></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>What changed this week <span class="count">9 notes</span></h2>
+      <div class="clean">
+        4 created · 5 updated · 0 deleted
+        <ul>
+          <li><code>History/security-patches/2026-12-23-rails-cve.md</code> — new</li>
+          <li><code>Decisions/wiki-review-cadence.md</code> — new</li>
+          <li><code>Knowledge/Architecture/domains/telemetry.md</code> — new</li>
+          <li><code>History/Meetings/2026-12-22-planning.md</code> — new</li>
+          <li><code>Processes/Runbooks/on-call.md</code> — updated</li>
+          <li><code>Knowledge/Architecture/apps/billing.md</code> — updated</li>
+          <li>+3 more updates</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <h2>Trend <span class="count">open findings, last 8 weeks</span></h2>
+      <div class="clean">
+        <div class="trend">
+          <i style="height:46px"></i><i style="height:41px"></i><i style="height:48px"></i><i style="height:36px"></i>
+          <i style="height:31px"></i><i style="height:26px"></i><i style="height:21px"></i><i class="now" style="height:16px"></i>
+        </div>
+        <div class="trendlabels"><span>19</span><span>17</span><span>20</span><span>15</span><span>13</span><span>11</span><span>10</span><span>7</span></div>
+        <div style="margin-top:8px">19 → 7 open findings. Conflicts are the only category not shrinking.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>Conflicts between notes <span class="count">2 · only a human can resolve these</span></h2>
+
+      <div class="finding high">
+        <div class="top"><span class="badge high">Conflict</span><span class="title">On-call rotation: weekly or every two weeks?</span></div>
+        <p><code>Processes/Runbooks/on-call.md</code> says the rotation changes every Monday. The incident note from 2026-12-19 says the team moved to two-week rotations in November. Both claim to be current.</p>
+        <div class="paths">Processes/Runbooks/on-call.md · History/incidents/2026-12-19-api-outage.md</div>
+        <div class="prompt">
+          <div class="plabel">Fix prompt · copy &amp; paste to your agent</div>
+          <button onclick="copyPrompt(this)">Copy</button>
+          <p>Use docs-ingestion to resolve a wiki conflict. Read Processes/Runbooks/on-call.md and History/incidents/2026-12-19-api-outage.md. Ask me which on-call rotation is current (weekly or every two weeks), then update the runbook to match, keep the incident note as history, and show me the diff before writing.</p>
+        </div>
+      </div>
+
+      <div class="finding high">
+        <div class="top"><span class="badge high">Conflict</span><span class="title">Two canonical notes for the billing service</span></div>
+        <p><code>Knowledge/Architecture/apps/billing.md</code> and <code>Knowledge/Repositories/billing-api.md</code> both describe themselves as the source of truth, and they disagree on the database (Postgres 15 vs 16).</p>
+        <div class="paths">Knowledge/Architecture/apps/billing.md · Knowledge/Repositories/billing-api.md</div>
+        <div class="prompt">
+          <div class="plabel">Fix prompt · copy &amp; paste to your agent</div>
+          <button onclick="copyPrompt(this)">Copy</button>
+          <p>Use docs-ingestion to deduplicate the billing notes. Make Knowledge/Architecture/apps/billing.md the canonical note, turn Knowledge/Repositories/billing-api.md into a short entry linking to it, and ask me whether production runs Postgres 15 or 16 before fixing the version. Preview the plan first.</p>
+        </div>
+      </div>
+
+      <h2>Stale decisions <span class="count">1</span></h2>
+
+      <div class="finding med">
+        <div class="top"><span class="badge med">Stale</span><span class="title">“Adopt feature flags everywhere” still proposed after 74 days</span></div>
+        <p><code>Decisions/feature-flags.md</code> has been <code>status: proposed</code> since 2026-10-15. Two runbooks already assume flags exist.</p>
+        <div class="prompt">
+          <div class="plabel">Fix prompt · copy &amp; paste to your agent</div>
+          <button onclick="copyPrompt(this)">Copy</button>
+          <p>Read Decisions/feature-flags.md and the runbooks that reference feature flags. Summarize what is already implemented, then ask me to accept, reject or supersede the decision and update its status and consequences accordingly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Broken links and orphans <span class="count">3</span></h2>
+
+      <div class="finding med">
+        <div class="top"><span class="badge med">Broken link</span><span class="title">Index links to a note that no longer exists</span></div>
+        <p><code>index.md</code> links to <code>Processes/release-checklist.md</code>, deleted on 2026-12-10.</p>
+        <div class="prompt" style="border-color:#2c4a38">
+          <div class="plabel" style="color:var(--ok)">Auto-fixed · in PR #42</div>
+          <p style="font-family:inherit">Removed the dead link from <code>index.md</code>. Full automation is on in your <code>review.config.md</code>, so PR #42 was merged automatically. Revert it there if you disagree.</p>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="top"><span class="badge">Orphan</span><span class="title">2 notes nothing links to</span></div>
+        <p><code>Knowledge/Products/legacy-catalog.md</code> and <code>Opportunities/manual-invoicing.md</code> are not reachable from the index or any other note.</p>
+        <div class="prompt">
+          <div class="plabel">Fix prompt · copy &amp; paste to your agent</div>
+          <button onclick="copyPrompt(this)">Copy</button>
+          <p>Read Knowledge/Products/legacy-catalog.md and Opportunities/manual-invoicing.md. For each one, tell me if it still looks current; link the current ones from index.md and propose archiving the rest. Preview before writing.</p>
+        </div>
+      </div>
+
+      <h2>Classification drift <span class="count">2</span></h2>
+
+      <div class="finding med">
+        <div class="top"><span class="badge med">Drift</span><span class="title">Incident notes without a runbook link</span></div>
+        <p>3 of the last 4 incident notes do not link to a procedure in <code>Processes/Runbooks/</code>, which <code>labels.md</code> requires.</p>
+        <div class="paths">History/incidents/2026-12-19-api-outage.md · +2 more</div>
+        <div class="prompt">
+          <div class="plabel">Fix prompt · copy &amp; paste to your agent</div>
+          <button onclick="copyPrompt(this)">Copy</button>
+          <p>For each incident note in History/incidents/ from the last 4 weeks that does not link to a runbook, find the matching procedure in Processes/Runbooks/ and add the link. If no runbook exists, list the gap instead of inventing one. Preview the plan first.</p>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="top"><span class="badge">Drift</span><span class="title">New tag “iot” used in 6 notes, not defined in labels.md</span></div>
+        <p>The tag appeared in November and keeps growing. Define it in <code>labels.md</code> or fold it into <code>architecture</code>.</p>
+        <div class="prompt" style="border-color:#2c4a38">
+          <div class="plabel" style="color:var(--ok)">Auto-fixed · in PR #42</div>
+          <p style="font-family:inherit">Defined <code>iot</code> in <code>labels.md</code> from its 6 uses. Full automation is on in your <code>review.config.md</code>, so PR #42 was merged automatically. Revert it there if you disagree.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Generated by the <b>wiki-review</b> skill · read-only: this report changed nothing in the wiki ·
+    findings also saved as <code>History/Records/wiki-review-2026-12-28.md</code> for the monthly human review.
+  </footer>
+
+</div>
+<script>
+function copyPrompt(btn){
+  var text = btn.parentElement.querySelector('p').innerText;
+  navigator.clipboard.writeText(text).then(function(){
+    btn.textContent = 'Copied';
+    setTimeout(function(){ btn.textContent = 'Copy'; }, 1500);
+  });
+}
+</script>
+</body>
+</html>
