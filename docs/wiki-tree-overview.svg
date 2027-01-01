@@ -3,15 +3,15 @@
   <desc id="description">The wiki contains index.md and labels.md, plus Knowledge, History, Processes, Decisions, Opportunities, and Operations folders.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
-    .label { fill: #f4f6ff; font-weight: 600; }
-    .detail { fill: #aab9cf; font-size: 12px; }
-    .node { fill: #111827; stroke-width: 1; }
+    .label { fill: #e3f8f2; font-weight: 600; }
+    .detail { fill: #bad7d3; font-size: 12px; }
+    .node { fill: #122c31; stroke-width: 1; }
   </style>
-  <rect width="560" height="232" rx="12" fill="#060919"/>
+  <rect width="560" height="232" rx="12" fill="#011c1f"/>
   <path d="M101 116h25 M126 29v174 M126 29h22 M126 58h22 M126 87h22 M126 116h22 M126 145h22 M126 174h22 M126 203h22"
         fill="none" stroke="#8595ae" stroke-width="1.4"/>
   <rect x="17" y="101" width="84" height="30" rx="7" fill="#f8fafc"/>
-  <text x="59" y="121" text-anchor="middle" fill="#111827" font-weight="700">wiki/</text>
+  <text x="59" y="121" text-anchor="middle" fill="#122c31" font-weight="700">wiki/</text>
   <g>
     <rect class="node" x="148" y="18" width="183" height="22" rx="6" stroke="#7193ad"/>
     <text class="label" x="160" y="34">index.md · labels.md</text>

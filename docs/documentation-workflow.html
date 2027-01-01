@@ -5,59 +5,59 @@
 <title>From scattered records to answers backed by sources</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; background: #111a22; }
+  body { margin: 0; background: #011c1f; }
   main {
     position: relative; width: 1440px; height: 760px; isolation: isolate;
-    color: #e8f2fb; font-family: system-ui, sans-serif;
+    color: #e3f8f2; font-family: system-ui, sans-serif;
     background:
-      radial-gradient(circle, #35506280 1px, transparent 1px) 0 0 / 24px 24px,
-      radial-gradient(ellipse at 60% 48%, #172b34, #111a22 76%);
+      radial-gradient(circle, #42707366 1px, transparent 1px) 0 0 / 24px 24px,
+      radial-gradient(ellipse at 60% 48%, #11343b, #011c1f 76%);
   }
   h1 { position: absolute; top: 67px; left: 80px; margin: 0; font-size: 44px; letter-spacing: -1.5px; }
   h2, p { margin: 0; }
   .eyebrow {
-    color: #a1bcd0; font: 700 14px ui-monospace, monospace;
+    color: #b0ded6; font: 700 14px ui-monospace, monospace;
     letter-spacing: 1.8px; text-transform: uppercase;
   }
   .sources { position: absolute; top: 166px; left: 80px; width: 290px; }
   .sources h2 { margin-bottom: 15px; }
   .card {
     display: flex; align-items: center; gap: 14px; padding: 16px 19px;
-    background: #172530; border: 1px solid #3c586b; border-radius: 12px;
+    background: #122c31; border: 1px solid #426466; border-radius: 12px;
   }
   .sources .card { height: 76px; margin-bottom: 12px; }
   .card strong { display: block; font-size: 20px; line-height: 1.2; }
   .card p, .flow-label {
-    color: #b7cde0; font: 14px ui-monospace, monospace;
+    color: #bad7d3; font: 14px ui-monospace, monospace;
   }
   .card p { margin-top: 5px; }
   .icon { width: 27px; height: 27px; flex: none; }
   .core {
     position: absolute; top: 212px; left: 460px; width: 568px; height: 216px;
-    border: 2px solid #4bbac4; border-radius: 18px; background: #112833;
+    border: 2px solid #36bdb2; border-radius: 18px; background: #0d3036;
   }
-  .core h2 { position: absolute; top: 17px; left: 23px; color: #8debf1; font-size: 24px; }
+  .core h2 { position: absolute; top: 17px; left: 23px; color: #bcfce1; font-size: 24px; }
   .core .card strong { font-size: 19px; }
   .core .card { position: absolute; top: 64px; width: 228px; height: 113px; }
-  .wiki { left: 24px; color: #99f0f3; border-color: #4bbac4; }
-  .index { right: 24px; color: #a7ebc7; border-color: #65bd96; background: #172c28; }
+  .wiki { left: 24px; color: #94efdf; border-color: #36bdb2; }
+  .index { right: 24px; color: #f8d48a; border-color: #d6a64e; background: #2e2c23; }
   .answer {
     position: absolute; top: 278px; left: 1110px; width: 250px; height: 113px;
     color: #ffcfad; background: #2e2521; border-color: #c38a65;
   }
   .export {
     position: absolute; top: 522px; left: 486px; width: 710px;
-    padding: 20px; border: 1px solid #3c586b; border-radius: 14px; background: #14232e;
+    padding: 20px; border: 1px solid #426466; border-radius: 14px; background: #10292e;
   }
   .export h2 { margin-bottom: 15px; }
   .targets { display: flex; gap: 9px; }
   .target {
     display: flex; flex: 1; align-items: center; justify-content: center; gap: 9px;
-    padding: 11px 8px; white-space: nowrap; border: 1px solid #3c586b;
-    border-radius: 8px; background: #192b38; font-weight: 650;
+    padding: 11px 8px; white-space: nowrap; border: 1px solid #426466;
+    border-radius: 8px; background: #19343b; font-weight: 650;
   }
   .target .icon { width: 23px; height: 23px; }
-  .custom { color: #b6edf3; border-color: #4a8292; text-decoration: none; }
+  .custom { color: #9fe4d9; border-color: #569897; text-decoration: none; }
   .custom strong { font-size: 17px; }
   .custom:hover, .custom:focus-visible { text-decoration: underline; }
   .targets .custom { flex: 1.65; }
@@ -66,6 +66,14 @@
   .ingest-label { top: 304px; left: 391px; }
   .mcp-label { top: 304px; left: 1041px; }
   .export-label { top: 465px; left: 615px; }
+  .sources .card { border-left: 3px solid var(--source-accent, #569897); }
+  .sources .card:nth-of-type(1) { --source-accent: #78b9fa; }
+  .sources .card:nth-of-type(2) { --source-accent: #b7cbd0; }
+  .sources .card:nth-of-type(3) { --source-accent: #b3a5f2; }
+  .sources .card:nth-of-type(4) { --source-accent: #f2ad82; }
+  .card, .target, .core, .export { box-shadow: 0 6px 16px #00111566; }
+  .card, .target { background-image: linear-gradient(155deg, #ffffff08, transparent 70%); }
+  .export { border-color: #5d8bb1; }
 </style>
 </head>
 <body>
