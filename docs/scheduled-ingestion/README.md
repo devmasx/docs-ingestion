@@ -1,7 +1,7 @@
 # Schedule recurring ingestion
 
 Use a [configurable routine](../../routines/README.md) for merged GitHub PRs,
-Jira sprint or status changes, and production deployments. Each routine
+work tracker iteration closures or status changes, and production deployments. Each routine
 documents the MCP connections it needs and includes a prompt and a config
 example for your scheduler.
 

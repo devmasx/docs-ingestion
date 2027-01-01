@@ -1,0 +1,17 @@
+{
+  "wiki": { "profile": "engineering" },
+  "mode": "preview",
+  "startAt": "2026-12-01T00:00:00Z",
+  "statePath": "/path/to/routine-state/work-tracker.json",
+  "tracker": {
+    "connector": "your-work-tracker-mcp",
+    "workspace": "example-organization"
+  },
+  "projects": [
+    {
+      "id": "your-project-id",
+      "terminalStatuses": ["Done", "Canceled"],
+      "closedIterations": true
+    }
+  ]
+}
