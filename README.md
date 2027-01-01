@@ -112,9 +112,11 @@ To create your own workflow for meetings, email, or another source, use [create-
 
 ## Search the wiki
 
-The MCP server uses a local SQLite FTS5 index to search note paths and Markdown text. It refreshes the index before searching, so edits made in Obsidian or another editor show up in the results. The agent can open the original note from any result. Search requires Node.js 22.13 or later with FTS5.
+**Start simple with SQLite FTS5.** If you need a more advanced search engine later, you can index the same Markdown files.
 
-Your Markdown files remain the source of truth. SQLite can be rebuilt with `wiki_reindex`. The current storage adapter reads and writes local Markdown. You can point it at a folder managed by a desktop sync client if that client exposes the files on disk. Provider skills can synchronize the local wiki through the cloud MCP servers you connect.
+![Type deploy into a search box. SQLite FTS5 ranks matching files, then the agent opens three relevant Markdown notes to get their full context.](docs/wiki-search-flow.gif)
+
+[Local search requirements and indexing](mcp/README.md#storage-and-index)
 
 ## Sync across computers
 
