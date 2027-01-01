@@ -8,7 +8,7 @@ not install, enable, or schedule any routine.
 | --- | --- | --- |
 | [Wiki review](wiki-review/README.md) | Weekly, or on your own schedule | docs-ingestion MCP and writable wiki files. GitHub MCP with write access if you publish reports or open fix PRs in GitHub. |
 | [GitHub PR ingestion](github-pr-ingestion/README.md) | Polls for merged pull requests | GitHub MCP with read access to the selected repositories and PR details, plus docs-ingestion MCP with write access to the wiki. |
-| [Jira ingestion](jira-ingestion/README.md) | Polls for closed sprints and transitions into configured terminal states | Jira MCP with access to boards, sprints, issues, and status history, plus docs-ingestion MCP with write access to the wiki. |
+| [Work tracker ingestion](work-tracker-ingestion/README.md) | Polls for closed iterations and transitions into configured final states | Work tracker MCP with access to the selected items and event history, plus docs-ingestion MCP with write access to the wiki. Use the [Jira variant](jira-ingestion/README.md) for Jira Cloud. |
 | [GitHub production deployment ingestion](github-production-deployments/README.md) | Polls for successful production deployments from GitHub Actions | GitHub MCP with access to Actions and deployment evidence in the selected repositories, plus docs-ingestion MCP with write access to the wiki. |
 
 1. Pick a routine and copy its example configuration. Set the sources,

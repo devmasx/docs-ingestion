@@ -58,7 +58,7 @@ environment, then give your scheduler the prompt from the routine README.
 | --- | --- | --- |
 | [Wiki review](routines/wiki-review/README.md) | Produces a weekly wiki health report and can open a PR with mechanical fixes. | docs-ingestion MCP and writable wiki files. GitHub MCP with write access to publish reports or open fix PRs in GitHub. |
 | [GitHub PR ingestion](routines/github-pr-ingestion/README.md) | Ingests merged PRs from selected repositories and target branches. | GitHub MCP and docs-ingestion MCP. |
-| [Jira ingestion](routines/jira-ingestion/README.md) | Ingests issues when a sprint closes or when they move to Done, Discarded, or another terminal workflow state. | Jira MCP and docs-ingestion MCP. |
+| [Work tracker ingestion](routines/work-tracker-ingestion/README.md) | Ingests work items when a sprint or cycle closes or when items move to a configured final state. | Your tracker’s MCP, such as Jira, and docs-ingestion MCP. |
 | [GitHub production deployment ingestion](routines/github-production-deployments/README.md) | Detects the Actions workflows that deploy to production and ingests successful deployments from repositories selected in JSON. | GitHub MCP with Actions and deployment access, plus docs-ingestion MCP. |
 
 ![Example wiki-review report](routines/wiki-review/example-report.svg)
