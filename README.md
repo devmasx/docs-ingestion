@@ -1,6 +1,6 @@
 # docs-ingestion
 
-**Your first persistent memory for AI agents.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
+**Persistent Markdown memory for Claude Code and Codex.** A personal Markdown wiki you can read, edit, and use with Obsidian. Save what you'll want to find in a future session, from a project decision to a procedure you use regularly.
 
 ![docs-ingestion turns records from built-in or custom sources into a Markdown wiki and a local structured index. Any compatible AI agent can retrieve context via MCP. Export Markdown to GitHub, Google Drive, Notion, or a custom destination.](docs/documentation-workflow.png)
 
@@ -28,6 +28,15 @@ Paste this into an agent that can set up local tools and files:
 > Set up docs-ingestion on this computer. Follow the setup instructions in
 > the [docs-ingestion skill](https://github.com/devmasx/docs-ingestion/blob/main/.agents/skills/docs-ingestion/SKILL.md#setup).
 > Install the skill if needed.
+
+### Install in Claude Code
+
+```text
+/plugin install docs-ingestion --marketplace devmasx/docs-ingestion
+```
+
+See the [Claude Code guide](docs/claude-code/README.md) to set up the local MCP
+server and try the plugin.
 
 ## Create your first memory
 

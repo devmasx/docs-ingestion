@@ -1,19 +1,19 @@
 ---
 name: docs-ingestion
-description: Set up a local Markdown wiki and its MCP server, or ingest or preview meetings, tickets, documents, and text in a Markdown wiki. Classify claims, reconcile duplicates and conflicts, and choose canonical notes.
+description: Give Claude Code, Codex, and other MCP agents persistent memory with a local Markdown wiki you can open in Obsidian. Set up the wiki and ingest or preview decisions, meetings, tickets, and documents with source links.
 ---
 
 # Documentation ingestion
 
 ## Setup
 
-Use this workflow for `/docs-ingestion setup` or a request to install or set
-up docs-ingestion. Finish setup and report the result without ingesting notes.
+Use this workflow for `/docs-ingestion setup`, the Claude Code plugin command
+`/docs-ingestion:docs-ingestion setup`, or a request to set up docs-ingestion. Finish setup and report the result without ingesting notes.
 
 1. Reuse a stable checkout of [docs-ingestion](https://github.com/devmasx/docs-ingestion)
    or clone it into a permanent local folder such as `~/docs-ingestion`.
    Use Node.js 22.13 or later with SQLite FTS5 and run `npm ci --prefix mcp`
-   from the checkout. Install this skill in the client if needed and supported.
+   from the checkout. Install this skill only if the client has neither a standalone nor a plugin copy.
 2. Register a local user-level stdio MCP server named `docs-ingestion` in
    the current client. Set the command to `node` and its argument to the
    absolute path to the checkout's `mcp/server.js`. Reuse a working
