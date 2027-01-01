@@ -44,7 +44,7 @@ Example in a project folder:
 
 Open the wiki in any Markdown editor. The MCP server runs locally over stdio. The ingestion skill saves to the clone's `wiki/` folder by default. Choose a different local folder with `wiki_configure`.
 
-![Folder and document tree for the wiki](docs/wiki-tree.svg)
+[![Wiki folder overview](docs/wiki-tree-overview.svg)](docs/wiki-tree.svg)
 
 
 ## Configurable routines
