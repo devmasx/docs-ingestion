@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232" role="img" aria-labelledby="title description">
+  <title id="title">Markdown wiki at a glance</title>
+  <desc id="description">The wiki contains index.md and labels.md, plus Knowledge, History, Processes, Decisions, Opportunities, and Operations folders.</desc>
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
+    .label { fill: #f4f6ff; font-weight: 600; }
+    .detail { fill: #aab9cf; font-size: 12px; }
+    .node { fill: #111827; stroke-width: 1; }
+  </style>
+  <rect width="560" height="232" rx="12" fill="#060919"/>
+  <path d="M101 116h25 M126 29v174 M126 29h22 M126 58h22 M126 87h22 M126 116h22 M126 145h22 M126 174h22 M126 203h22"
+        fill="none" stroke="#8595ae" stroke-width="1.4"/>
+  <rect x="17" y="101" width="84" height="30" rx="7" fill="#f8fafc"/>
+  <text x="59" y="121" text-anchor="middle" fill="#111827" font-weight="700">wiki/</text>
+  <g>
+    <rect class="node" x="148" y="18" width="183" height="22" rx="6" stroke="#7193ad"/>
+    <text class="label" x="160" y="34">index.md · labels.md</text>
+    <text class="detail" x="345" y="34">Navigation and rules</text>
+  </g>
+  <g>
+    <rect x="148" y="47" width="183" height="22" rx="6" fill="#2d2225" stroke="#b48b49"/>
+    <text class="label" x="160" y="63">Knowledge/</text>
+    <text class="detail" x="345" y="63">Architecture and products</text>
+  </g>
+  <g>
+    <rect x="148" y="76" width="183" height="22" rx="6" fill="#102535" stroke="#458aa1"/>
+    <text class="label" x="160" y="92">History/</text>
+    <text class="detail" x="345" y="92">Meetings and incidents</text>
+  </g>
+  <g>
+    <rect class="node" x="148" y="105" width="183" height="22" rx="6" stroke="#4d947f"/>
+    <text class="label" x="160" y="121">Processes/</text>
+    <text class="detail" x="345" y="121">Procedures and runbooks</text>
+  </g>
+  <g>
+    <rect class="node" x="148" y="134" width="183" height="22" rx="6" stroke="#8f77c5"/>
+    <text class="label" x="160" y="150">Decisions/</text>
+    <text class="detail" x="345" y="150">Decisions and rationale</text>
+  </g>
+  <g>
+    <rect class="node" x="148" y="163" width="183" height="22" rx="6" stroke="#b076a1"/>
+    <text class="label" x="160" y="179">Opportunities/</text>
+    <text class="detail" x="345" y="179">Improvement ideas</text>
+  </g>
+  <g>
+    <rect class="node" x="148" y="192" width="183" height="22" rx="6" stroke="#74839b"/>
+    <text class="label" x="160" y="208">Operations/</text>
+    <text class="detail" x="345" y="208">Day-to-day operations</text>
+  </g>
+</svg>
